@@ -459,7 +459,7 @@ function render(){
  if(r.kind==='profiles'&&typeof loadProfile==='function'&&typeof profileViewerKey==='string'&&profileViewerKey&&!S.profileData[r.id])void loadProfile(r.id);
 }
 function tickClock(){const el=$('#clock');if(el)el.textContent=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(new Date())+' JST';}
-const API_ORIGIN="https://antsu-api.antsu-cloud-api.workers.dev";
+const API_ORIGIN="https://antsu-api.edgeone.dev";
 // Included only in the GitHub Pages cloud build. API_ORIGIN contains no secret.
 let viewerKey = '';
 let profileViewerKey = '';
