@@ -99,10 +99,12 @@ function sidebar(){
 }
 function header(){
   const r=route();const name=r.kind==='building'?'Building / all floors':r.kind==='machines'?`${machine(r.id)?.name||'Unknown'} / room`:r.kind==='agents'?`${agent(r.id)?.name||'Unknown'} / profile`:r.kind==='characters'?`${agent(r.id)?.name||'Unknown'} / animations`:`${agent(r.id)?.name||'Unknown'} / memory`;
-  return `<header class="topbar"><button class="mobile-menu" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="${S.navOpen}">☰</button><div class="breadcrumbs">${toplink('ANTSU','/building')}<span>/</span>${escapeHTML(SECTION_LABELS[r.kind]||'UNKNOWN')}<span>/</span><b>${escapeHTML(name)}</b></div><div class="top-actions"><span class="live-chip"><i class="live-dot"></i>${S.data.liveMachines} / 3 CONNECTED</span><span class="top-date" id="clock">--:--:-- JST</span>${S.loginRequired?'<button class="logout" id="logout" title="Sign out">↪</button>':''}</div></header>`;
+  const accessControl=typeof openPrivateAccess==='function'?`<button class="motion-toggle" id="private-access-button" type="button">${viewerKey?'Lock private view':'Private view'}</button>`:S.loginRequired?'<button class="logout" id="logout" title="Sign out">↪</button>':'';
+  const connectionLabel=S.data.demo&&typeof openPrivateAccess==='function'?'PREVIEW':`${S.data.liveMachines} / 3 CONNECTED`;
+  return `<header class="topbar"><button class="mobile-menu" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="${S.navOpen}">☰</button><div class="breadcrumbs">${toplink('ANTSU','/building')}<span>/</span>${escapeHTML(SECTION_LABELS[r.kind]||'UNKNOWN')}<span>/</span><b>${escapeHTML(name)}</b></div><div class="top-actions"><span class="live-chip"><i class="live-dot"></i>${connectionLabel}</span><span class="top-date" id="clock">--:--:-- JST</span>${accessControl}</div></header>`;
 }
 function statbar(){return `<div class="statbar">
-  <div><span>NETWORK</span><b>${S.data.liveMachines?`${S.data.liveMachines} CONNECTED`:'AWAITING REPORTS / OFFLINE'}</b></div>
+  <div><span>NETWORK</span><b>${S.data.liveMachines?`${S.data.liveMachines} CONNECTED`:(S.data.demo?'PUBLIC PREVIEW':'AWAITING REPORTS / OFFLINE')}</b></div>
   <div><span>MACHINES</span><b>03 <small>REGISTERED</small></b></div>
   <div><span>AGENTS</span><b>09 <small>REGISTERED</small></b></div>
   <div><span>SKY SIMULATION</span><b>${S.theme.toUpperCase()} MODE</b></div>
@@ -372,11 +374,12 @@ function agentPage(a){
 function profilePage(a){
  const tabs=['SOUL.md','AGENTS.md','MEMORY.md','USER.md','MemOS'];const tab=S.tab[a.id]||tabs[0];
  const cloud=typeof loadProfile==='function',profile=S.profileData[a.id],entry=tab==='MemOS'?profile?.memOS:profile?.documents?.[tab];
+ const archivePrompt=cloud&&viewerKey?'Enter the six-digit profile PIN to load this archive.':'Open Private view to access this archive.';
  const hasDoc=entry?.state==='available'||(!cloud&&(tab==='MemOS'?a.memOS!=null:typeof a.docs?.[tab]==='string'));
- const content=cloud?(entry?.state==='available'?entry.text:entry?.state==='oversize'?'Source exceeds the configured upload limit.':entry?.state==='missing'?'Source file not found.':entry?.state==='unavailable'?'Source is not connected or cannot be read.':profile?.error||'Enter the six-digit profile PIN to load this archive.'):(tab==='MemOS'?(a.memOS==null?'MemOS adapter not connected.':typeof a.memOS==='string'?a.memOS:JSON.stringify(a.memOS,null,2)):(a.docs?.[tab]??'Document not available in this local preview.'));
+ const content=cloud?(entry?.state==='available'?entry.text:entry?.state==='oversize'?'Source exceeds the configured upload limit.':entry?.state==='missing'?'Source file not found.':entry?.state==='unavailable'?'Source is not connected or cannot be read.':profile?.error||archivePrompt):(tab==='MemOS'?(a.memOS==null?'MemOS adapter not connected.':typeof a.memOS==='string'?a.memOS:JSON.stringify(a.memOS,null,2)):(a.docs?.[tab]??'Document not available in this local preview.'));
  return `<div class="page memory-page"><div class="page-eyebrow">05 / CHARACTERISTICS & MEMORY</div><div class="page-title-row"><div><h1>${escapeHTML(a.name)} <span>· Memory & characteristics</span></h1><p>Read-only source documents. Nothing on this page edits the agent.</p></div><a class="pill-outline" href="#/agents/${a.id}">← RETURN TO DOSSIER</a></div>
- <div class="memory-panel"><div class="memory-meta"><span>ARCHIVE / ${escapeHTML(a.id.toUpperCase())}</span><span class="conn ${hasDoc?'online':'demo'}">${hasDoc?'● DOCUMENT LOADED':'◇ NOT CONNECTED'}</span></div>${cloud&&!profile?.documents?`<form id="profile-key-form" data-agent-id="${a.id}"><label>6-DIGIT PROFILE PIN <input type="password" name="profileKey" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required></label><button type="submit">LOAD ARCHIVE</button></form>`:''}<div class="memory-tabs">${tabs.map(t=>`<button class="${tab===t?'active':''}" data-memory-tab="${escapeHTML(t)}" data-agent-id="${a.id}">${escapeHTML(t)}</button>`).join('')}</div><pre class="memory-content" id="memory-content">${escapeHTML(content)}</pre></div>
- <div class="info-box memory-warning"><strong>DATA ACCESS POLICY</strong><p>Only explicitly configured agent files are synchronized. The profile requires dashboard login and a six-digit PIN; MemOS remains unavailable until its read-only adapter is connected. Do not place credentials in profile source files.</p></div></div>`;
+ <div class="memory-panel"><div class="memory-meta"><span>ARCHIVE / ${escapeHTML(a.id.toUpperCase())}</span><span class="conn ${hasDoc?'online':'demo'}">${hasDoc?'● DOCUMENT LOADED':'◇ NOT CONNECTED'}</span></div>${cloud&&viewerKey&&!profile?.documents?`<form id="profile-key-form" data-agent-id="${a.id}"><label>6-DIGIT PROFILE PIN <input type="password" name="profileKey" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required></label><button type="submit">LOAD ARCHIVE</button></form>`:''}<div class="memory-tabs">${tabs.map(t=>`<button class="${tab===t?'active':''}" data-memory-tab="${escapeHTML(t)}" data-agent-id="${a.id}">${escapeHTML(t)}</button>`).join('')}</div><pre class="memory-content" id="memory-content">${escapeHTML(content)}</pre></div>
+ <div class="info-box memory-warning"><strong>DATA ACCESS POLICY</strong><p>Only explicitly configured agent files are synchronized. The profile requires ${cloud?'the viewer key':'dashboard login'} and a six-digit PIN; MemOS remains unavailable until its read-only adapter is connected. Do not place credentials in profile source files.</p></div></div>`;
 }
 function characterStage(a,st){
  if(a.id==='bbmango02'){
@@ -429,7 +432,7 @@ function characterPage(a){
 }
 function notFound(){return `<div class="page"><h1>Lost in the tower.</h1><p>That floor isn't registered.</p><a class="action-link" href="#/building">BACK TO HEADQUARTERS ↗</a></div>`;}
 function render(){
- if(!S.auth) return loginPage();
+ if(!S.auth)return;
  if(!S.data)return;
  document.body.dataset.sky=S.theme;
  const r=route(); let content='';
@@ -440,7 +443,7 @@ function render(){
  else if(r.kind==='profiles')content=agent(r.id)?profilePage(agent(r.id)):notFound();
  else content=notFound();
  const focused=document.activeElement;const focusKey=focused?.dataset;
- $('#app').innerHTML=`<a class="skip-link" href="#main-content">Skip to content</a><div class="app-shell">${sidebar()}<div class="main-shell">${header()}<main id="main-content"><div class="hosted-preview-banner" role="status">CLOUD STATUS · THREE INDEPENDENT MACS</div>${S.refreshError?'<div class="connection-warning" role="status">Connection interrupted. Showing the last received snapshot.</div>':''}${content}</main><footer>ANTSU CONTROL INTERFACE <span>3 MACHINES / 9 AGENTS / 1 WORLD</span><span>A/0</span></footer></div></div>`;
+ $('#app').innerHTML=`<a class="skip-link" href="#main-content">Skip to content</a><div class="app-shell">${sidebar()}<div class="main-shell">${header()}<main id="main-content"><div class="hosted-preview-banner" role="status">${S.data.demo?'PUBLIC VIEW · OPEN PRIVATE VIEW FOR LIVE STATUS':'CLOUD STATUS · THREE INDEPENDENT MACS'}</div>${S.refreshError?'<div class="connection-warning" role="status">Live status is unavailable. You can still browse the tower.</div>':''}${content}</main><footer>ANTSU CONTROL INTERFACE <span>3 MACHINES / 9 AGENTS / 1 WORLD</span><span>A/0</span></footer></div></div>`;
  $('#menu-toggle')?.addEventListener('click',()=>{S.navOpen=!S.navOpen;render()});
  document.querySelectorAll('[data-theme]').forEach(el=>el.addEventListener('click',()=>themeStorage(el.dataset.theme)));
  document.querySelectorAll('[data-preview-id]').forEach(el=>el.addEventListener('click',()=>{S.preview[el.dataset.previewId]=el.dataset.previewStatus;render()}));
@@ -448,7 +451,7 @@ function render(){
  $('#profile-key-form')?.addEventListener('submit',e=>{e.preventDefault();if(typeof setProfileKey==='function')setProfileKey(String(new FormData(e.target).get('profileKey')||''),e.target.dataset.agentId)});
  $('#actors-toggle')?.addEventListener('click',()=>{S.showActors=!S.showActors;localStorage.setItem('antsu-actors',S.showActors?'shown':'hidden');render();$('#actors-toggle')?.focus()});
  $('#motion-toggle')?.addEventListener('click',()=>{S.motion=!S.motion;localStorage.setItem('antsu-motion',S.motion?'playing':'paused');render();$('#motion-toggle')?.focus()});
- $('#logout')?.addEventListener('click',()=>cloudLogout());
+ if(typeof openPrivateAccess==='function')$('#private-access-button')?.addEventListener('click',openPrivateAccess);
  $('#agent-search')?.addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.agent-nav a').forEach(a=>{a.hidden=!a.textContent.toLowerCase().includes(q)});});
  document.querySelectorAll('img.actor-sprite').forEach(img=>img.addEventListener('error',()=>{img.replaceWith(Object.assign(document.createElement('span'),{className:'sprite-missing',textContent:'SPRITE UNAVAILABLE'}));},{once:true}));
  document.querySelectorAll('.sidebar a').forEach(a=>a.addEventListener('click',()=>{S.navOpen=false;document.querySelector('.sidebar')?.classList.remove('opened')}));
@@ -463,65 +466,118 @@ const API_ORIGIN="https://antsu-api.edgeone.dev";
 // Included only in the GitHub Pages cloud build. API_ORIGIN contains no secret.
 let viewerKey = '';
 let profileViewerKey = '';
-const profileLoading = new Set();
-let cloudInitialized = false;
-function cloudLogout() {
- viewerKey='';profileViewerKey='';S.profileData={};S.auth=false;S.data=null;S.lastSnapshot='';S.message='';S.refreshError=false;
+let publicState;
+let privateAccessAttempt=0;
+const profileLoading = new Map();
+
+function showPublicView() {
+ viewerKey='';profileViewerKey='';S.profileData={};profileLoading.clear();
+ S.data=publicState;S.lastSnapshot='';S.refreshError=false;
  try{sessionStorage.removeItem('antsu-viewer-key');sessionStorage.removeItem('antsu-profile-key')}catch{}
- loginPage();
+ render();
 }
-function setProfileKey(key,id){profileViewerKey=key.trim();S.profileData={};try{sessionStorage.setItem('antsu-profile-key',profileViewerKey)}catch{}if(profileViewerKey)void loadProfile(id);}
+function openPrivateAccess(){
+ if(viewerKey){showPublicView();$('#private-access-button')?.focus();return;}
+ privateAccessAttempt++;
+ const form=$('#private-access-form');
+ form.reset();$('#private-access-error').textContent='';
+ $('#unlock-private').disabled=false;
+ $('#private-access').showModal();
+}
+async function unlockPrivateView(event){
+ event.preventDefault();
+ const form=event.target,button=$('#unlock-private'),error=$('#private-access-error');
+ if(button.disabled)return;
+ const attempt=privateAccessAttempt;
+ const key=String(new FormData(form).get('viewerKey')||'').trim();
+ button.disabled=true;error.textContent='';
+ try{
+  const response=await requestState(key);
+  if(attempt!==privateAccessAttempt||!$('#private-access').open)return;
+  if(response.status===401){error.textContent='Viewer key not accepted.';return;}
+  if(!response.ok)throw Error('Status service unavailable');
+  const next=await response.json();
+  if(attempt!==privateAccessAttempt||!$('#private-access').open)return;
+  viewerKey=key;
+  try{sessionStorage.setItem('antsu-viewer-key',key)}catch{}
+  $('#private-access').close();form.reset();
+  updateState(next);
+  $('#private-access-button')?.focus();
+ }catch{if(attempt===privateAccessAttempt)error.textContent='Cannot reach the status service.';}
+ finally{if(attempt===privateAccessAttempt)button.disabled=false;}
+}
+function setProfileKey(key,id){
+ if(!viewerKey)return;
+ profileViewerKey=key.trim();S.profileData={};profileLoading.clear();
+ try{sessionStorage.setItem('antsu-profile-key',profileViewerKey)}catch{}
+ if(profileViewerKey)void loadProfile(id);
+}
 async function loadProfile(id){
- if(!profileViewerKey||profileLoading.has(id)||S.profileData[id])return;
- profileLoading.add(id);const key=profileViewerKey;
+ if(!viewerKey||!profileViewerKey||profileLoading.has(id)||S.profileData[id])return;
+ const request=Symbol(),key=profileViewerKey;
+ profileLoading.set(id,request);
  try{
   const response=await fetch(API_ORIGIN+'/api/profiles/'+encodeURIComponent(id),{headers:{Authorization:'Bearer '+viewerKey,'X-Profile-PIN':key},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(10000)});
-  if(key!==profileViewerKey)return;
+  if(profileLoading.get(id)!==request)return;
   if(response.status===401){profileViewerKey='';try{sessionStorage.removeItem('antsu-profile-key')}catch{}S.profileData[id]={error:'Profile PIN not accepted.'};}
   else if(response.status===429)S.profileData[id]={error:'Too many attempts. Try again in a minute.'};
   else if(!response.ok)S.profileData[id]={error:'Profile service unavailable.'};
-  else S.profileData[id]=await response.json();
- }catch{if(key===profileViewerKey)S.profileData[id]={error:'Could not load profile.'};}
- finally{profileLoading.delete(id);if(S.auth&&route().kind==='profiles'&&route().id===id)render();}
+  else{
+   const profile=await response.json();
+   if(profileLoading.get(id)===request&&key===profileViewerKey)S.profileData[id]=profile;
+  }
+ }catch{if(profileLoading.get(id)===request)S.profileData[id]={error:'Could not load profile.'};}
+ finally{
+  if(profileLoading.get(id)===request){
+   profileLoading.delete(id);
+   if(route().kind==='profiles'&&route().id===id)render();
+  }
+ }
 }
-function loginPage(){
- document.body.dataset.sky=S.theme;
- $('#app').innerHTML=`<div class="login-wrap"><div class="login-card"><div class="login-glyph">A▟</div><span class="page-eyebrow">SECURE ACCESS / ANTSU NETWORK</span><h1>Enter the tower.</h1><p>Enter your read-only dashboard access key. Your three Macs report independently to the cloud.</p><form id="login-form"><label>VIEWER ACCESS KEY<input type="password" name="password" autocomplete="current-password" placeholder="Dashboard access key" required></label><button type="submit">OPEN DASHBOARD ↗</button><span class="login-error" role="status">${escapeHTML(S.message)}</span></form></div></div>`;
- $('#login-form').addEventListener('submit',async e=>{
-  e.preventDefault();if(S.busy)return;
-  viewerKey=String(new FormData(e.target).get('password')||'').trim();
-  S.message='';await loadState();
- });
+function requestState(key){
+ return fetch(API_ORIGIN+'/api/state',{headers:{Authorization:'Bearer '+key},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(10000)});
+}
+function updateState(next){
+ const snapshot=JSON.stringify({...next,serverTime:undefined});
+ const changed=snapshot!==S.lastSnapshot||S.refreshError;
+ S.data=next;S.lastSnapshot=snapshot;S.refreshError=false;
+ if(changed)render();
 }
 async function loadState(){
- if(S.busy||!viewerKey)return;S.busy=true;const requestKey=viewerKey;
+ if(S.busy||!viewerKey)return;
+ S.busy=true;
+ const key=viewerKey;
  try{
-  const response=await fetch(API_ORIGIN+'/api/state',{headers:{Authorization:'Bearer '+requestKey},cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(10000)});
-  if(requestKey!==viewerKey)return;
-  if(response.status===401){cloudLogout();S.message='Access key not accepted. Use the viewer key, not a collector key.';loginPage();return;}
-  if(!response.ok)throw Error('API unavailable');
-  const next=await response.json();if(requestKey!==viewerKey)return;
-  const snapshot=JSON.stringify({...next,serverTime:undefined});
-  const changed=snapshot!==S.lastSnapshot||S.refreshError||!S.auth;
-  S.data=next;S.lastSnapshot=snapshot;S.auth=true;S.refreshError=false;S.message='';
-  try{sessionStorage.setItem('antsu-viewer-key',viewerKey)}catch{}
-  if(changed)render();
+  const response=await requestState(key);
+  if(key!==viewerKey)return;
+  if(response.status===401){showPublicView();return;}
+  if(!response.ok)throw Error('Status service unavailable');
+  const next=await response.json();
+  if(key!==viewerKey)return;
+  updateState(next);
  }catch{
-  if(requestKey!==viewerKey)return;
-  if(S.data){
-   S.refreshError=true;S.data={...S.data,liveMachines:0,machines:S.data.machines.map(m=>({...m,connection:'offline'})),agents:S.data.agents.map(a=>({...a,status:'unknown',source:'stale'}))};render();
-  }else{S.message='Cannot reach the status service. Please retry.';loginPage();}
+  if(key!==viewerKey||S.refreshError)return;
+  S.refreshError=true;
+  S.data={...S.data,liveMachines:0,machines:S.data.machines.map(m=>({...m,connection:'offline'})),agents:S.data.agents.map(a=>({...a,status:'unknown',source:'stale'}))};
+  render();
  }finally{S.busy=false;}
 }
 async function init(){
- if(cloudInitialized)return;cloudInitialized=true;
- const responses=await Promise.all(['./sprite-manifest.json','./action-manifest.json'].map(url=>fetch(url)));
- if(responses.some(r=>!r.ok))throw Error('Artwork manifests could not be loaded');
- const [sprites,actions]=await Promise.all(responses.map(r=>r.json()));S.sprites=sprites;Object.assign(ACTION,actions);S.loginRequired=true;
- try{viewerKey=sessionStorage.getItem('antsu-viewer-key')||'';profileViewerKey=sessionStorage.getItem('antsu-profile-key')||''}catch{}
- if(viewerKey)await loadState();else loginPage();
- setInterval(()=>{if(S.auth&&!document.hidden)loadState()},15000);setInterval(tickClock,1000);
- document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.auth)loadState()});
+ // The public roster is bundled with the UI so visitors can enter even if the API is unreachable.
+ const responses=await Promise.all(['./demo-state.json','./sprite-manifest.json','./action-manifest.json'].map(url=>fetch(url)));
+ if(responses.some(r=>!r.ok))throw Error('UI assets could not be loaded.');
+ const [roster,sprites,actions]=await Promise.all(responses.map(r=>r.json()));
+ publicState=roster;
+ S.data=publicState;S.sprites=sprites;Object.assign(ACTION,actions);S.auth=true;
+ try{viewerKey=sessionStorage.getItem('antsu-viewer-key')||'';profileViewerKey=viewerKey?sessionStorage.getItem('antsu-profile-key')||'':''}catch{}
+ $('#private-access-form').addEventListener('submit',unlockPrivateView);
+ $('#cancel-private').addEventListener('click',()=>$('#private-access').close());
+ const dialog=$('#private-access');
+ dialog.addEventListener('close',()=>$('#private-access-form').reset());
+ render();
+ setInterval(()=>{if(!document.hidden)void loadState()},15000);setInterval(tickClock,1000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)void loadState()});
+ await loadState();
 }
 
 window.addEventListener('hashchange',()=>{S.navOpen=false;render();window.scrollTo(0,0)});

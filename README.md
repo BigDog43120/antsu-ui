@@ -4,4 +4,4 @@ GitHub Pages frontend: https://www.antsuui.xyz
 
 Live status API: https://antsu-api.edgeone.dev
 
-Each Mac reports independently. The dashboard reads through EdgeOne, which forwards to Cloudflare Workers + D1. No Mac backend or Tailscale is needed. Enter a separately supplied read-only viewer key to view status. Each collector has its own write-only key; no credentials are published here. Reports older than 90 seconds become offline/unknown. The animation studio remains an art preview, not a task control.
+The tower, rooms, and animation studio are open to visitors. Private view uses the viewer key to unlock live status, machine telemetry, and agent reports. Profile archives also require a PIN. The three Macs report independently to Cloudflare Workers and D1 using their own write-only keys. Reports older than 90 seconds show offline or unknown.

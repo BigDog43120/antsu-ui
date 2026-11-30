@@ -1,1 +1,2 @@
 .hosted-preview-banner{padding:10px 25px;background:#263d34;color:#d6e8c0;border-bottom:1px solid #456655;font:10px/1.6 monospace;letter-spacing:.6px}
+#private-access{color:inherit;margin:auto;padding:24px}#private-access::backdrop{background:#0e171dc9}#private-access h2{margin:0}#private-access-actions{display:flex;gap:8px}#private-access-actions button{padding:10px}#private-access-actions button:disabled{opacity:.6}
