@@ -28,6 +28,15 @@
    the figure's layout, so the placement coordinates always refer to her feet. */
 .pixel-room .scene-agent.placed-agent{width:var(--actor-width);margin:0;gap:0;transform:translate(-50%,-97%);z-index:7}
 .pixel-room .placed-agent .actor-atlas{width:100%;height:auto;aspect-ratio:var(--atlas-aspect,320/336);filter:drop-shadow(1px 2px 0 #251e2633)}
+/* Chibi02 uses the same screen sizes as the comparison preset. */
+.preset-avatar,.preset-room{--preset-scale:.66}
+@media(max-height:740px){.preset-avatar,.preset-room{--preset-scale:.48}}
+@media(max-width:580px){.preset-avatar,.preset-room{--preset-scale:.46}}
+.preset-avatar{--preset-width:calc(var(--preset-canvas-width) * var(--preset-scale))}
+/* Leave room for fixed-size sprites at the far wall, even on a narrow display. */
+.preset-room{overflow-x:auto}
+.preset-room>.room-scene{min-width:calc(1536px * var(--preset-scale))}
+.pixel-room .scene-agent.placed-agent.preset-avatar{width:var(--preset-width);transform:translate(calc(-1 * var(--sprite-anchor-x)),calc(-1 * var(--sprite-anchor-y)))}
 .pixel-room .placed-agent::after{bottom:2%;left:35%;width:30%;height:3%;background:#38241255}
 .pixel-room .placed-agent.seated-agent::after{display:none}
 .pixel-room .placed-agent .agent-caption{position:absolute;top:99%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}
@@ -45,6 +54,9 @@
 .animation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.animation-card{min-width:0;background:#211c2c;border:1px solid #56435b}.animation-card-title{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid #4b3b50;gap:8px}.animation-card-title h2{font-size:14px;margin:0;color:#e9d6e5;font-weight:500}.animation-card-title>span{font:9px monospace;color:#b7a4ba;white-space:nowrap}
 .animation-stage{height:246px;display:grid;place-items:center;background-color:#251e32;background-image:linear-gradient(45deg,#ffffff03 25%,transparent 25%,transparent 75%,#ffffff03 75%),linear-gradient(45deg,#ffffff03 25%,transparent 25%,transparent 75%,#ffffff03 75%);background-size:24px 24px;background-position:0 0,12px 12px;border-bottom:1px solid #48354e}
 .animation-stage .actor-atlas{width:208px;height:218px;filter:drop-shadow(3px 5px 0 #100c2066)}
+.character-page.preset-character .animation-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr))}
+.animation-stage.preset-avatar{display:flex;align-items:center;justify-content:center;height:calc(440px * var(--preset-scale) + 12px);overflow:hidden}
+.animation-stage.preset-avatar>.actor-atlas{width:var(--preset-width);height:auto;aspect-ratio:var(--atlas-aspect)}
 .animation-card>p{font-size:11px;line-height:1.8;color:#c5b8cd;margin:0;padding:17px;min-height:88px}.art-study-note{font:11px/1.8 monospace;color:#a9a0b3;margin:22px 0 0}
 @media(max-width:1100px){.animation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.icon-preview{flex-wrap:wrap}.icon-sizes{gap:20px}}
 @media(max-width:720px){.animation-grid{grid-template-columns:1fr}.character-toolbar{flex-wrap:wrap;padding:16px}.icon-preview{padding:16px;gap:20px}.icon-sizes{gap:20px}.portrait-hero{width:100px;height:151px}.hero-portrait{width:90px;height:90px}.character-page .page-title-row h1{font-size:27px}.animation-stage{height:260px}}
@@ -60,7 +72,6 @@
 
 .character-page .actor-atlas[aria-label^="GibReaL03"]{aspect-ratio:1;height:auto}
 .character-page .actor-atlas[aria-label^="GibReaL02"]{aspect-ratio:var(--atlas-aspect);height:auto}
-.animation-stage>.actor-atlas.atlas-static[aria-label^="GibReaL02"]{width:242px}
 .pixel-room .placed-agent.ground-agent::after{display:none}
 
 /* Neural cable stays behind the seated actor and shares room coordinates. */
@@ -75,10 +86,8 @@
 .character-page .actor-atlas[aria-label="GibReaL04 unknown animation"]{width:192.4px}
 
 .character-page .actor-atlas[aria-label^="GibReaL05"]{aspect-ratio:var(--atlas-aspect);height:auto}
-.animation-stage>.actor-atlas.atlas-static[aria-label^="GibReaL05"]{width:277.3px}
 
 .character-page .actor-atlas[aria-label^="Muv01"]{aspect-ratio:var(--atlas-aspect);height:auto}
-.animation-stage>.actor-atlas.atlas-static[aria-label^="Muv01"]{width:242.7px}
 .room-leader-foreground{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none;image-rendering:pixelated}
 
 /* The final avatar retains its source aspect ratio in all studio poses. */
