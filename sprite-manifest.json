@@ -1,7 +1,7 @@
 {
   "bbmango01": {
     "icon": "/assets/sprites/bbmango01-icon-v3-hair-gold-v1-mango-knot-v1.png",
-    "label": "BBMango01 \u00b7 Mango assistant",
+    "label": "BBMango01 · Mango assistant",
     "working": {
       "src": "/assets/sprites/bbmango01-working-w15-frame12-from08-v1.png",
       "fps": 7.185628742514971,
@@ -319,8 +319,8 @@
   },
   "bbmango03": {
     "icon": "/assets/sprites/bbmango03-icon-v1.png",
-    "label": "BBMango03 \u00b7 Mango designer",
-    "description": "Golden bob, white-and-gold coat and expressive \u03c9 smile. Holographic drawing, tablet reading and a seated exhausted pose.",
+    "label": "BBMango03 · Mango designer",
+    "description": "Golden bob, white-and-gold coat and expressive ω smile. Holographic drawing, tablet reading and a seated exhausted pose.",
     "working": {
       "src": "/assets/sprites/bbmango03-working-twelve-v1.png",
       "fps": 7.185628742514971,
@@ -637,428 +637,244 @@
   },
   "gibreal01": {
     "icon": "/assets/sprites/gibreal01-icon-v4.png",
-    "label": "GibReaL01 \u00b7 Mac01 main agent",
-    "description": "Pink bob and purple streak, teal eyes, red-and-gold qipao and ivory mechanical limbs. Expressionless hologram work, movie and cola rest, and a motionless lowered-head pose.",
+    "label": "GibReaL01 · Mac01 main agent",
+    "description": "Pink bob with a plum streak and red-and-gold qipao. Two standing terminal loops and two seated resting loops.",
     "working": {
-      "src": "/assets/sprites/gibreal01-working-twelve-v2.png",
-      "fps": 9.23076923076923,
+      "src": "/assets/sprites/g01-chibi02-work01.png",
+      "fps": 7.18562874251497,
       "atlas": {
-        "width": 1448,
-        "height": 1086,
+        "width": 1600,
+        "height": 1200,
         "canvasWidth": 400,
         "canvasHeight": 400,
         "frames": [
           {
             "x": 0,
             "y": 0,
-            "width": 362,
-            "height": 362,
-            "offsetX": 36,
-            "offsetY": 29
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 362,
+            "x": 400,
             "y": 0,
-            "width": 362,
-            "height": 362,
-            "offsetX": 36,
-            "offsetY": 29
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 724,
+            "x": 800,
             "y": 0,
-            "width": 362,
-            "height": 362,
-            "offsetX": 36,
-            "offsetY": 29
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 1086,
+            "x": 1200,
             "y": 0,
-            "width": 362,
-            "height": 362,
-            "offsetX": 36,
-            "offsetY": 29
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
             "x": 0,
-            "y": 362,
-            "width": 362,
-            "height": 362,
-            "offsetX": 36,
-            "offsetY": 29
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 362,
-            "y": 362,
-            "width": 362,
-            "height": 362,
-            "offsetX": 36,
-            "offsetY": 29
+            "x": 400,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 724,
-            "y": 362,
-            "width": 362,
-            "height": 362,
-            "offsetX": 36,
-            "offsetY": 29
+            "x": 800,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 1086,
-            "y": 362,
-            "width": 362,
-            "height": 362,
-            "offsetX": 36,
-            "offsetY": 29
+            "x": 1200,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
             "x": 0,
-            "y": 724,
-            "width": 362,
-            "height": 362,
-            "offsetX": 36,
-            "offsetY": 29
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 362,
-            "y": 724,
-            "width": 362,
-            "height": 362,
-            "offsetX": 36,
-            "offsetY": 29
+            "x": 400,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 724,
-            "y": 724,
-            "width": 362,
-            "height": 362,
-            "offsetX": 36,
-            "offsetY": 29
+            "x": 800,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 1086,
-            "y": 724,
-            "width": 362,
-            "height": 362,
-            "offsetX": 36,
-            "offsetY": 29
-          }
-        ]
-      },
-      "halo": {
-        "src": "/assets/items/halo-b.png",
-        "variant": "B",
-        "imageWidth": 1536,
-        "imageHeight": 1024,
-        "crop": [
-          25,
-          135,
-          1486,
-          735
-        ],
-        "width": 118.02,
-        "height": 58.2,
-        "positions": [
-          {
-            "x": 113,
-            "y": -3
-          },
-          {
-            "x": 113,
-            "y": -3
-          },
-          {
-            "x": 113,
-            "y": -3
-          },
-          {
-            "x": 113,
-            "y": -3
-          },
-          {
-            "x": 113,
-            "y": -3
-          },
-          {
-            "x": 113,
-            "y": -3
-          },
-          {
-            "x": 113,
-            "y": -3
-          },
-          {
-            "x": 113,
-            "y": -3
-          },
-          {
-            "x": 113,
-            "y": -3
-          },
-          {
-            "x": 113,
-            "y": -3
-          },
-          {
-            "x": 113,
-            "y": -3
-          },
-          {
-            "x": 113,
-            "y": -3
+            "x": 1200,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           }
         ]
       }
     },
     "resting": {
-      "src": "/assets/sprites/gibreal01-resting-twelve-v1.png",
-      "fps": 9.23076923076923,
+      "src": "/assets/sprites/g01-chibi02-rest01.png",
+      "fps": 7.18562874251497,
       "atlas": {
-        "width": 1448,
-        "height": 1086,
+        "width": 1600,
+        "height": 1200,
         "canvasWidth": 400,
         "canvasHeight": 400,
         "frames": [
           {
             "x": 0,
             "y": 0,
-            "width": 362,
-            "height": 362,
-            "offsetX": -30,
-            "offsetY": 25
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 362,
+            "x": 400,
             "y": 0,
-            "width": 362,
-            "height": 362,
-            "offsetX": -30,
-            "offsetY": 25
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 724,
+            "x": 800,
             "y": 0,
-            "width": 362,
-            "height": 362,
-            "offsetX": -30,
-            "offsetY": 25
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 1086,
+            "x": 1200,
             "y": 0,
-            "width": 362,
-            "height": 362,
-            "offsetX": -30,
-            "offsetY": 25
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
             "x": 0,
-            "y": 362,
-            "width": 362,
-            "height": 362,
-            "offsetX": -30,
-            "offsetY": 25
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 362,
-            "y": 362,
-            "width": 362,
-            "height": 362,
-            "offsetX": -30,
-            "offsetY": 25
+            "x": 400,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 724,
-            "y": 362,
-            "width": 362,
-            "height": 362,
-            "offsetX": -30,
-            "offsetY": 25
+            "x": 800,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 1086,
-            "y": 362,
-            "width": 362,
-            "height": 362,
-            "offsetX": -30,
-            "offsetY": 25
+            "x": 1200,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
             "x": 0,
-            "y": 724,
-            "width": 362,
-            "height": 362,
-            "offsetX": -30,
-            "offsetY": 25
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 362,
-            "y": 724,
-            "width": 362,
-            "height": 362,
-            "offsetX": -30,
-            "offsetY": 25
+            "x": 400,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 724,
-            "y": 724,
-            "width": 362,
-            "height": 362,
-            "offsetX": -30,
-            "offsetY": 25
+            "x": 800,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 1086,
-            "y": 724,
-            "width": 362,
-            "height": 362,
-            "offsetX": -30,
-            "offsetY": 25
-          }
-        ]
-      },
-      "halo": {
-        "src": "/assets/items/halo-a-deep-blue.png",
-        "variant": "A",
-        "imageWidth": 1024,
-        "imageHeight": 1536,
-        "crop": [
-          90,
-          600,
-          840,
-          382
-        ],
-        "width": 118.02,
-        "height": 53.72,
-        "positions": [
-          {
-            "x": 49,
-            "y": -12
-          },
-          {
-            "x": 49,
-            "y": -12
-          },
-          {
-            "x": 49,
-            "y": -12
-          },
-          {
-            "x": 49,
-            "y": -12
-          },
-          {
-            "x": 49,
-            "y": -12
-          },
-          {
-            "x": 49,
-            "y": -12
-          },
-          {
-            "x": 49,
-            "y": -12
-          },
-          {
-            "x": 49,
-            "y": -12
-          },
-          {
-            "x": 49,
-            "y": -12
-          },
-          {
-            "x": 49,
-            "y": -12
-          },
-          {
-            "x": 49,
-            "y": -12
-          },
-          {
-            "x": 49,
-            "y": -12
+            "x": 1200,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           }
         ]
       }
     },
     "ceased": {
-      "src": "/assets/sprites/gibreal01-static-v1.png",
+      "src": "/assets/sprites/g01-chibi02-cease01.png",
       "fps": 1,
-      "still": true,
       "atlas": {
-        "width": 1774,
-        "height": 887,
-        "canvasWidth": 800,
-        "canvasHeight": 800,
+        "width": 360,
+        "height": 360,
+        "canvasWidth": 360,
+        "canvasHeight": 360,
         "frames": [
           {
-            "x": 300,
-            "y": 100,
-            "width": 450,
-            "height": 780,
-            "offsetX": 70,
-            "offsetY": 18
-          },
-          {
-            "x": 300,
-            "y": 100,
-            "width": 450,
-            "height": 780,
-            "offsetX": 70,
-            "offsetY": 18
-          },
-          {
-            "x": 300,
-            "y": 100,
-            "width": 450,
-            "height": 780,
-            "offsetX": 70,
-            "offsetY": 18
-          },
-          {
-            "x": 300,
-            "y": 100,
-            "width": 450,
-            "height": 780,
-            "offsetX": 70,
-            "offsetY": 18
-          },
-          {
-            "x": 300,
-            "y": 100,
-            "width": 450,
-            "height": 780,
-            "offsetX": 70,
-            "offsetY": 18
-          },
-          {
-            "x": 300,
-            "y": 100,
-            "width": 450,
-            "height": 780,
-            "offsetX": 70,
-            "offsetY": 18
-          },
-          {
-            "x": 300,
-            "y": 100,
-            "width": 450,
-            "height": 780,
-            "offsetX": 70,
-            "offsetY": 18
-          },
-          {
-            "x": 300,
-            "y": 100,
-            "width": 450,
-            "height": 780,
-            "offsetX": 70,
-            "offsetY": 18
+            "x": 0,
+            "y": 0,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
           }
         ]
-      }
+      },
+      "still": true
     },
     "communicating": {
       "src": "/assets/sprites/gibreal01-static-v1.png",
@@ -1080,336 +896,465 @@
           }
         ]
       }
-    }
-  },
-  "gibreal03": {
-    "icon": "/assets/sprites/gibreal03-icon-v2.png",
-    "label": "GibReaL03 \u00b7 Mac01 systems agent",
-    "description": "Dusty pink waves, teal eyes, cybernetic earpiece and white lace dress. Neural-link work, server inspection and a quiet folded-leg ceased pose.",
-    "working": {
-      "src": "/assets/sprites/gibreal03-eight-v2.png",
-      "fps": 6.153846153846154,
+    },
+    "design": "chibi02-v01",
+    "working2": {
+      "src": "/assets/sprites/g01-chibi02-work02.png",
+      "fps": 7.18562874251497,
       "atlas": {
-        "width": 1254,
-        "height": 1254,
+        "width": 1600,
+        "height": 1200,
+        "canvasWidth": 400,
+        "canvasHeight": 400,
+        "frames": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 400,
+            "y": 0,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 800,
+            "y": 0,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1200,
+            "y": 0,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 400,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 800,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1200,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 400,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 800,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1200,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      }
+    },
+    "resting2": {
+      "src": "/assets/sprites/g01-chibi02-rest02.png",
+      "fps": 7.18562874251497,
+      "atlas": {
+        "width": 1440,
+        "height": 1080,
         "canvasWidth": 360,
         "canvasHeight": 360,
         "frames": [
           {
             "x": 0,
             "y": 0,
-            "width": 320,
-            "height": 350,
-            "offsetX": 3.5,
-            "offsetY": -7
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 320,
+            "x": 360,
             "y": 0,
-            "width": 310,
-            "height": 350,
-            "offsetX": 19.5,
-            "offsetY": -7
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 630,
+            "x": 720,
             "y": 0,
-            "width": 310,
-            "height": 350,
-            "offsetX": 22,
-            "offsetY": -7
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 940,
+            "x": 1080,
             "y": 0,
-            "width": 314,
-            "height": 350,
-            "offsetX": 25,
-            "offsetY": -7
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
             "x": 0,
-            "y": 350,
-            "width": 320,
-            "height": 300,
-            "offsetX": 4,
-            "offsetY": 44
+            "y": 360,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 320,
-            "y": 350,
-            "width": 310,
-            "height": 300,
-            "offsetX": 19.5,
-            "offsetY": 44
+            "x": 360,
+            "y": 360,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 630,
-            "y": 350,
-            "width": 310,
-            "height": 300,
-            "offsetX": 24.5,
-            "offsetY": 45
+            "x": 720,
+            "y": 360,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 940,
-            "y": 350,
-            "width": 314,
-            "height": 300,
-            "offsetX": 25,
-            "offsetY": 44
+            "x": 1080,
+            "y": 360,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 720,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 360,
+            "y": 720,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 720,
+            "y": 720,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1080,
+            "y": 720,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
           }
         ]
-      },
-      "halo": {
-        "src": "/assets/items/halo-b.png",
-        "variant": "B",
-        "imageWidth": 1536,
-        "imageHeight": 1024,
-        "crop": [
-          25,
-          135,
-          1486,
-          735
-        ],
-        "width": 101.5,
-        "height": 50.05,
-        "positions": [
+      }
+    }
+  },
+  "gibreal03": {
+    "icon": "/assets/sprites/gibreal03-icon-v2.png",
+    "label": "GibReaL03 · Mac01 systems agent",
+    "description": "Dusty pink waves, teal eyes, cybernetic earpiece and white lace dress. Seated neural-link work, two standing rack inspections, and a folded-leg still.",
+    "working": {
+      "src": "/assets/sprites/g03-chibi02-work01.png",
+      "fps": 7.18562874251497,
+      "atlas": {
+        "width": 1440,
+        "height": 1080,
+        "canvasWidth": 360,
+        "canvasHeight": 360,
+        "frames": [
           {
-            "x": 132.75,
-            "y": 31.95
+            "x": 0,
+            "y": 0,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 134.75,
-            "y": 31.95
+            "x": 360,
+            "y": 0,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 134.25,
-            "y": 31.95
+            "x": 720,
+            "y": 0,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 132.25,
-            "y": 31.95
+            "x": 1080,
+            "y": 0,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 133.25,
-            "y": 32.95
+            "x": 0,
+            "y": 360,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 134.75,
-            "y": 32.95
+            "x": 360,
+            "y": 360,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 136.75,
-            "y": 33.95
+            "x": 720,
+            "y": 360,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 132.25,
-            "y": 32.95
+            "x": 1080,
+            "y": 360,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 720,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 360,
+            "y": 720,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 720,
+            "y": 720,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1080,
+            "y": 720,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
           }
         ]
       }
     },
     "resting": {
-      "src": "/assets/sprites/gibreal03-eight-v2.png",
-      "fps": 6.153846153846154,
+      "src": "/assets/sprites/g03-chibi02-rest01.png",
+      "fps": 7.18562874251497,
       "atlas": {
-        "width": 1254,
-        "height": 1254,
-        "canvasWidth": 360,
-        "canvasHeight": 360,
+        "width": 1600,
+        "height": 1200,
+        "canvasWidth": 400,
+        "canvasHeight": 400,
         "frames": [
           {
             "x": 0,
-            "y": 650,
-            "width": 320,
-            "height": 288,
-            "offsetX": -4.5,
-            "offsetY": 54
+            "y": 0,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 320,
-            "y": 650,
-            "width": 310,
-            "height": 288,
-            "offsetX": 13,
-            "offsetY": 54
+            "x": 400,
+            "y": 0,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 630,
-            "y": 650,
-            "width": 310,
-            "height": 288,
-            "offsetX": 12.5,
-            "offsetY": 54
+            "x": 800,
+            "y": 0,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 940,
-            "y": 650,
-            "width": 314,
-            "height": 288,
-            "offsetX": 15.5,
-            "offsetY": 54
+            "x": 1200,
+            "y": 0,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
             "x": 0,
-            "y": 938,
-            "width": 320,
-            "height": 316,
-            "offsetX": -3.5,
-            "offsetY": 59
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 320,
-            "y": 938,
-            "width": 310,
-            "height": 316,
-            "offsetX": 13,
-            "offsetY": 58
+            "x": 400,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 630,
-            "y": 938,
-            "width": 310,
-            "height": 316,
-            "offsetX": 14,
-            "offsetY": 58
+            "x": 800,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 940,
-            "y": 938,
-            "width": 314,
-            "height": 316,
-            "offsetX": 17,
-            "offsetY": 58
-          }
-        ]
-      },
-      "halo": {
-        "src": "/assets/items/halo-a-deep-blue.png",
-        "variant": "A",
-        "imageWidth": 1024,
-        "imageHeight": 1536,
-        "crop": [
-          90,
-          600,
-          840,
-          382
-        ],
-        "width": 101.5,
-        "height": 46.2,
-        "positions": [
-          {
-            "x": 119.75,
-            "y": 43.8
+            "x": 1200,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 122.25,
-            "y": 43.8
+            "x": 0,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 119.75,
-            "y": 43.8
+            "x": 400,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 117.75,
-            "y": 43.8
+            "x": 800,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 120.75,
-            "y": 49.8
-          },
-          {
-            "x": 122.25,
-            "y": 48.8
-          },
-          {
-            "x": 121.25,
-            "y": 48.8
-          },
-          {
-            "x": 119.25,
-            "y": 48.8
+            "x": 1200,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           }
         ]
       }
     },
     "ceased": {
-      "src": "/assets/sprites/gibreal03-static-v1.png",
+      "src": "/assets/sprites/g03-chibi02-cease01.png",
       "fps": 1,
-      "still": true,
       "atlas": {
-        "width": 1774,
-        "height": 887,
-        "canvasWidth": 1000,
-        "canvasHeight": 1000,
+        "width": 360,
+        "height": 360,
+        "canvasWidth": 360,
+        "canvasHeight": 360,
         "frames": [
           {
-            "x": 170,
-            "y": 275,
-            "width": 650,
-            "height": 605,
-            "offsetX": 175,
-            "offsetY": 355
-          },
-          {
-            "x": 170,
-            "y": 275,
-            "width": 650,
-            "height": 605,
-            "offsetX": 175,
-            "offsetY": 355
-          },
-          {
-            "x": 170,
-            "y": 275,
-            "width": 650,
-            "height": 605,
-            "offsetX": 175,
-            "offsetY": 355
-          },
-          {
-            "x": 170,
-            "y": 275,
-            "width": 650,
-            "height": 605,
-            "offsetX": 175,
-            "offsetY": 355
-          },
-          {
-            "x": 170,
-            "y": 275,
-            "width": 650,
-            "height": 605,
-            "offsetX": 175,
-            "offsetY": 355
-          },
-          {
-            "x": 170,
-            "y": 275,
-            "width": 650,
-            "height": 605,
-            "offsetX": 175,
-            "offsetY": 355
-          },
-          {
-            "x": 170,
-            "y": 275,
-            "width": 650,
-            "height": 605,
-            "offsetX": 175,
-            "offsetY": 355
-          },
-          {
-            "x": 170,
-            "y": 275,
-            "width": 650,
-            "height": 605,
-            "offsetX": 175,
-            "offsetY": 355
+            "x": 0,
+            "y": 0,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
           }
         ]
-      }
+      },
+      "still": true
     },
     "communicating": {
       "src": "/assets/sprites/gibreal03-static-v2.png",
@@ -1431,336 +1376,357 @@
           }
         ]
       }
-    }
-  },
-  "gibreal02": {
-    "icon": "/assets/sprites/gibreal02-icon-v1.png",
-    "label": "GibReaL02 \u00b7 Mac01 research agent",
-    "description": "Dusty pink bob, white glasses, teal eyes and cyan hair clip. Charcoal suit with pink paw tie, tablet research and seated holographic reading.",
-    "working": {
-      "src": "/assets/sprites/gibreal02-eight-v1.png",
-      "fps": 6.153846153846154,
+    },
+    "design": "chibi02-v01",
+    "resting2": {
+      "src": "/assets/sprites/g03-chibi02-rest02.png",
+      "fps": 7.18562874251497,
       "atlas": {
-        "width": 1254,
-        "height": 1254,
-        "canvasWidth": 344,
-        "canvasHeight": 344,
+        "width": 1600,
+        "height": 1200,
+        "canvasWidth": 400,
+        "canvasHeight": 400,
         "frames": [
           {
             "x": 0,
             "y": 0,
-            "width": 320,
-            "height": 336,
-            "offsetX": -8,
-            "offsetY": 9
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 320,
+            "x": 400,
             "y": 0,
-            "width": 315,
-            "height": 336,
-            "offsetX": 30,
-            "offsetY": 9
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 635,
+            "x": 800,
             "y": 0,
-            "width": 315,
-            "height": 336,
-            "offsetX": 38,
-            "offsetY": 9
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 950,
+            "x": 1200,
             "y": 0,
-            "width": 304,
-            "height": 336,
-            "offsetX": 61,
-            "offsetY": 9
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
             "x": 0,
-            "y": 336,
-            "width": 320,
-            "height": 329,
-            "offsetX": -9,
-            "offsetY": 14
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 320,
-            "y": 336,
-            "width": 315,
-            "height": 329,
-            "offsetX": 25,
-            "offsetY": 14
+            "x": 400,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 635,
-            "y": 336,
-            "width": 315,
-            "height": 329,
-            "offsetX": 32,
-            "offsetY": 14
+            "x": 800,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 950,
-            "y": 336,
-            "width": 304,
-            "height": 329,
-            "offsetX": 55,
-            "offsetY": 14
+            "x": 1200,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 400,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 800,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1200,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           }
         ]
-      },
-      "halo": {
-        "src": "/assets/items/halo-b.png",
-        "variant": "B",
-        "imageWidth": 1536,
-        "imageHeight": 1024,
-        "crop": [
-          25,
-          135,
-          1486,
-          735
-        ],
-        "width": 101.5,
-        "height": 50.05,
-        "positions": [
+      }
+    }
+  },
+  "gibreal02": {
+    "icon": "/assets/sprites/gibreal02-icon-v1.png",
+    "label": "GibReaL02 · Mac01 research agent",
+    "description": "Dusty pink bob, white glasses, teal eyes and cyan hair clip. A standing research loop and two seated reading loops.",
+    "working": {
+      "src": "/assets/sprites/g02-chibi02-work01.png",
+      "fps": 7.18562874251497,
+      "atlas": {
+        "width": 1760,
+        "height": 1320,
+        "canvasWidth": 440,
+        "canvasHeight": 440,
+        "frames": [
           {
-            "x": 121.25,
-            "y": -21.049999999999997
+            "x": 0,
+            "y": 0,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 121.25,
-            "y": -21.049999999999997
+            "x": 440,
+            "y": 0,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 121.25,
-            "y": -21.049999999999997
+            "x": 880,
+            "y": 0,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 121.25,
-            "y": -21.049999999999997
+            "x": 1320,
+            "y": 0,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 121.25,
-            "y": -23.049999999999997
+            "x": 0,
+            "y": 440,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 121.25,
-            "y": -23.049999999999997
+            "x": 440,
+            "y": 440,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 121.25,
-            "y": -23.049999999999997
+            "x": 880,
+            "y": 440,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 121.25,
-            "y": -23.049999999999997
+            "x": 1320,
+            "y": 440,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 880,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 440,
+            "y": 880,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 880,
+            "y": 880,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1320,
+            "y": 880,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
           }
         ]
       }
     },
     "resting": {
-      "src": "/assets/sprites/gibreal02-eight-v1.png",
-      "fps": 6.153846153846154,
+      "src": "/assets/sprites/gibreal02-resting-a7-v1.png",
+      "fps": 7.185628742514971,
       "atlas": {
-        "width": 1254,
-        "height": 1254,
+        "width": 1376,
+        "height": 1032,
         "canvasWidth": 344,
         "canvasHeight": 344,
         "frames": [
           {
             "x": 0,
-            "y": 665,
-            "width": 320,
-            "height": 289,
-            "offsetX": 36,
-            "offsetY": 51
+            "y": 0,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 320,
-            "y": 665,
-            "width": 315,
-            "height": 289,
-            "offsetX": 62,
-            "offsetY": 50
+            "x": 344,
+            "y": 0,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 635,
-            "y": 665,
-            "width": 315,
-            "height": 289,
-            "offsetX": 66,
-            "offsetY": 50
+            "x": 688,
+            "y": 0,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 950,
-            "y": 665,
-            "width": 304,
-            "height": 289,
-            "offsetX": 74,
-            "offsetY": 50
+            "x": 1032,
+            "y": 0,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
             "x": 0,
-            "y": 954,
-            "width": 320,
-            "height": 300,
-            "offsetX": 36,
-            "offsetY": 53
+            "y": 344,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 320,
-            "y": 954,
-            "width": 315,
-            "height": 300,
-            "offsetX": 62,
-            "offsetY": 52
+            "x": 344,
+            "y": 344,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 635,
-            "y": 954,
-            "width": 315,
-            "height": 300,
-            "offsetX": 66,
-            "offsetY": 52
+            "x": 688,
+            "y": 344,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 950,
-            "y": 954,
-            "width": 304,
-            "height": 300,
-            "offsetX": 74,
-            "offsetY": 51
-          }
-        ]
-      },
-      "halo": {
-        "src": "/assets/items/halo-a-deep-blue.png",
-        "variant": "A",
-        "imageWidth": 1024,
-        "imageHeight": 1536,
-        "crop": [
-          90,
-          600,
-          840,
-          382
-        ],
-        "width": 101.5,
-        "height": 46.2,
-        "positions": [
-          {
-            "x": 121.25,
-            "y": 16.799999999999997
+            "x": 1032,
+            "y": 344,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 121.25,
-            "y": 15.799999999999997
+            "x": 0,
+            "y": 688,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 121.25,
-            "y": 15.799999999999997
+            "x": 344,
+            "y": 688,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 121.25,
-            "y": 15.799999999999997
+            "x": 688,
+            "y": 688,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 121.25,
-            "y": 15.799999999999997
-          },
-          {
-            "x": 121.25,
-            "y": 15.799999999999997
-          },
-          {
-            "x": 121.25,
-            "y": 15.799999999999997
-          },
-          {
-            "x": 121.25,
-            "y": 14.799999999999997
+            "x": 1032,
+            "y": 688,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           }
         ]
       }
     },
     "ceased": {
-      "src": "/assets/sprites/gibreal02-ceased-v1.png",
+      "src": "/assets/sprites/g02-chibi02-cease01.png",
       "fps": 1,
-      "still": true,
       "atlas": {
-        "width": 1254,
-        "height": 1254,
-        "canvasWidth": 1200,
-        "canvasHeight": 1254,
+        "width": 440,
+        "height": 440,
+        "canvasWidth": 440,
+        "canvasHeight": 440,
         "frames": [
           {
-            "x": 350,
-            "y": 60,
-            "width": 540,
-            "height": 1140,
-            "offsetX": 316,
-            "offsetY": 81
-          },
-          {
-            "x": 350,
-            "y": 60,
-            "width": 540,
-            "height": 1140,
-            "offsetX": 316,
-            "offsetY": 81
-          },
-          {
-            "x": 350,
-            "y": 60,
-            "width": 540,
-            "height": 1140,
-            "offsetX": 316,
-            "offsetY": 81
-          },
-          {
-            "x": 350,
-            "y": 60,
-            "width": 540,
-            "height": 1140,
-            "offsetX": 316,
-            "offsetY": 81
-          },
-          {
-            "x": 350,
-            "y": 60,
-            "width": 540,
-            "height": 1140,
-            "offsetX": 316,
-            "offsetY": 81
-          },
-          {
-            "x": 350,
-            "y": 60,
-            "width": 540,
-            "height": 1140,
-            "offsetX": 316,
-            "offsetY": 81
-          },
-          {
-            "x": 350,
-            "y": 60,
-            "width": 540,
-            "height": 1140,
-            "offsetX": 316,
-            "offsetY": 81
-          },
-          {
-            "x": 350,
-            "y": 60,
-            "width": 540,
-            "height": 1140,
-            "offsetX": 316,
-            "offsetY": 81
+            "x": 0,
+            "y": 0,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
           }
         ]
-      }
+      },
+      "still": true
     },
     "communicating": {
       "src": "/assets/sprites/gibreal02-static-v1.png",
@@ -1782,84 +1748,226 @@
           }
         ]
       }
-    }
-  },
-  "gibreal04": {
-    "icon": "/assets/sprites/gibreal04-icon-v3.png",
-    "label": "GibReaL04 \u00b7 Mac02 operations agent",
-    "description": "Long rose curls, teal eyes, heart choker, burgundy top and silver mechanical arms. Terminal operations, shy resting on the left office floor and a quiet seated ceased pose.",
-    "working": {
-      "src": "/assets/sprites/gibreal04-eight-v1.png",
-      "fps": 6.153846153846154,
+    },
+    "design": "chibi02-v01",
+    "resting2": {
+      "src": "/assets/sprites/g02-chibi02-rest02.png",
+      "fps": 7.18562874251497,
       "atlas": {
-        "width": 1245,
-        "height": 1263,
+        "width": 1376,
+        "height": 1032,
         "canvasWidth": 344,
         "canvasHeight": 344,
         "frames": [
           {
             "x": 0,
             "y": 0,
-            "width": 325,
-            "height": 326,
-            "offsetX": -44,
-            "offsetY": 15
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 325,
+            "x": 344,
             "y": 0,
-            "width": 310,
-            "height": 326,
-            "offsetX": -16,
-            "offsetY": 14
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 635,
+            "x": 688,
             "y": 0,
-            "width": 305,
-            "height": 326,
-            "offsetX": -9,
-            "offsetY": 15
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 940,
+            "x": 1032,
             "y": 0,
-            "width": 305,
-            "height": 326,
-            "offsetX": -8,
-            "offsetY": 15
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
             "x": 0,
-            "y": 326,
-            "width": 325,
-            "height": 312,
-            "offsetX": -44,
-            "offsetY": 29
+            "y": 344,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 325,
-            "y": 326,
-            "width": 310,
-            "height": 312,
-            "offsetX": -16,
-            "offsetY": 29
+            "x": 344,
+            "y": 344,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 635,
-            "y": 326,
-            "width": 305,
-            "height": 312,
-            "offsetX": -9,
-            "offsetY": 29
+            "x": 688,
+            "y": 344,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 940,
-            "y": 326,
-            "width": 305,
-            "height": 312,
-            "offsetX": -8,
-            "offsetY": 29
+            "x": 1032,
+            "y": 344,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 688,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 344,
+            "y": 688,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 688,
+            "y": 688,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1032,
+            "y": 688,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      }
+    }
+  },
+  "gibreal04": {
+    "icon": "/assets/sprites/gibreal04-icon-v3.png",
+    "label": "GibReaL04 · Mac02 operations agent",
+    "description": "Long rose curls, teal eyes, a heart choker and silver arms. She works at the terminal, rests with a shy peek or a seated head dip, and holds a lowered-head pose when ceased.",
+    "working": {
+      "src": "/assets/sprites/g04-chibi02-work01.png",
+      "fps": 7.18562874251497,
+      "flipX": false,
+      "atlas": {
+        "width": 1448,
+        "height": 1086,
+        "canvasWidth": 362,
+        "canvasHeight": 362,
+        "frames": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 362,
+            "height": 362,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 362,
+            "y": 0,
+            "width": 362,
+            "height": 362,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 724,
+            "y": 0,
+            "width": 362,
+            "height": 362,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1086,
+            "y": 0,
+            "width": 362,
+            "height": 362,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 362,
+            "width": 362,
+            "height": 362,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 362,
+            "y": 362,
+            "width": 362,
+            "height": 362,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 724,
+            "y": 362,
+            "width": 362,
+            "height": 362,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1086,
+            "y": 362,
+            "width": 362,
+            "height": 362,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 724,
+            "width": 362,
+            "height": 362,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 362,
+            "y": 724,
+            "width": 362,
+            "height": 362,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 724,
+            "y": 724,
+            "width": 362,
+            "height": 362,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1086,
+            "y": 724,
+            "width": 362,
+            "height": 362,
+            "offsetX": 0,
+            "offsetY": 0
           }
         ]
       },
@@ -1878,113 +1986,161 @@
         "height": 50.05,
         "positions": [
           {
-            "x": 121.25,
-            "y": -15.049999999999997
+            "x": 136,
+            "y": -35
           },
           {
-            "x": 121.25,
-            "y": -15.049999999999997
+            "x": 136,
+            "y": -28
           },
           {
-            "x": 121.25,
-            "y": -14.049999999999997
+            "x": 136,
+            "y": -18
           },
           {
-            "x": 121.25,
-            "y": -14.049999999999997
+            "x": 136,
+            "y": -18
           },
           {
-            "x": 121.25,
-            "y": -12.049999999999997
+            "x": 136,
+            "y": -24
           },
           {
-            "x": 121.25,
-            "y": -12.049999999999997
+            "x": 136,
+            "y": -30
           },
           {
-            "x": 121.25,
-            "y": -12.049999999999997
+            "x": 136,
+            "y": -35
           },
           {
-            "x": 121.25,
-            "y": -12.049999999999997
+            "x": 136,
+            "y": -34
+          },
+          {
+            "x": 136,
+            "y": -35
+          },
+          {
+            "x": 136,
+            "y": -35
+          },
+          {
+            "x": 136,
+            "y": -35
+          },
+          {
+            "x": 136,
+            "y": -35
           }
         ]
-      },
-      "flipX": true
+      }
     },
     "resting": {
-      "src": "/assets/sprites/gibreal04-eight-v1.png",
-      "fps": 6.153846153846154,
+      "src": "/assets/sprites/g04-chibi02-rest01.png",
+      "fps": 7.185628742514971,
+      "flipX": false,
       "atlas": {
-        "width": 1245,
-        "height": 1263,
-        "canvasWidth": 344,
-        "canvasHeight": 344,
+        "width": 1728,
+        "height": 1296,
+        "canvasWidth": 432,
+        "canvasHeight": 432,
         "frames": [
           {
             "x": 0,
-            "y": 638,
-            "width": 325,
-            "height": 294,
-            "offsetX": 2,
-            "offsetY": 46
+            "y": 0,
+            "width": 432,
+            "height": 432,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 325,
-            "y": 638,
-            "width": 310,
-            "height": 294,
-            "offsetX": 17,
-            "offsetY": 46
+            "x": 432,
+            "y": 0,
+            "width": 432,
+            "height": 432,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 635,
-            "y": 638,
-            "width": 305,
-            "height": 294,
-            "offsetX": 18,
-            "offsetY": 46
+            "x": 864,
+            "y": 0,
+            "width": 432,
+            "height": 432,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 940,
-            "y": 638,
-            "width": 305,
-            "height": 294,
-            "offsetX": 12,
-            "offsetY": 46
+            "x": 1296,
+            "y": 0,
+            "width": 432,
+            "height": 432,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
             "x": 0,
-            "y": 932,
-            "width": 325,
-            "height": 331,
-            "offsetX": 2,
-            "offsetY": 44
+            "y": 432,
+            "width": 432,
+            "height": 432,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 325,
-            "y": 932,
-            "width": 310,
-            "height": 331,
-            "offsetX": 17,
-            "offsetY": 44
+            "x": 432,
+            "y": 432,
+            "width": 432,
+            "height": 432,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 635,
-            "y": 932,
-            "width": 305,
-            "height": 331,
-            "offsetX": 18,
-            "offsetY": 44
+            "x": 864,
+            "y": 432,
+            "width": 432,
+            "height": 432,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 940,
-            "y": 932,
-            "width": 305,
-            "height": 331,
-            "offsetX": 12,
-            "offsetY": 44
+            "x": 1296,
+            "y": 432,
+            "width": 432,
+            "height": 432,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 864,
+            "width": 432,
+            "height": 432,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 432,
+            "y": 864,
+            "width": 432,
+            "height": 432,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 864,
+            "y": 864,
+            "width": 432,
+            "height": 432,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1296,
+            "y": 864,
+            "width": 432,
+            "height": 432,
+            "offsetX": 0,
+            "offsetY": 0
           }
         ]
       },
@@ -1999,115 +2155,75 @@
           840,
           382
         ],
-        "width": 101.5,
-        "height": 46.2,
+        "width": 127.5,
+        "height": 58,
         "positions": [
           {
-            "x": 121.25,
-            "y": 9.799999999999997
+            "x": 147,
+            "y": -23
           },
           {
-            "x": 121.25,
-            "y": 9.799999999999997
+            "x": 147,
+            "y": -23
           },
           {
-            "x": 121.25,
-            "y": 10.799999999999997
+            "x": 147,
+            "y": -23
           },
           {
-            "x": 121.25,
-            "y": 9.799999999999997
+            "x": 149,
+            "y": -23
           },
           {
-            "x": 121.25,
-            "y": 5.799999999999997
+            "x": 152,
+            "y": -24
           },
           {
-            "x": 121.25,
-            "y": 5.799999999999997
+            "x": 152,
+            "y": -24
           },
           {
-            "x": 121.25,
-            "y": 5.799999999999997
+            "x": 152,
+            "y": -24
           },
           {
-            "x": 121.25,
-            "y": 5.799999999999997
+            "x": 152,
+            "y": -24
+          },
+          {
+            "x": 149,
+            "y": -23
+          },
+          {
+            "x": 147,
+            "y": -23
+          },
+          {
+            "x": 146,
+            "y": -23
+          },
+          {
+            "x": 147,
+            "y": -23
           }
         ]
       }
     },
     "ceased": {
-      "src": "/assets/sprites/gibreal04-static-v2.png",
-      "fps": 1,
+      "src": "/assets/sprites/g04-chibi02-cease01.png",
       "still": true,
+      "flipX": false,
       "atlas": {
-        "width": 1774,
-        "height": 887,
-        "canvasWidth": 887,
-        "canvasHeight": 887,
+        "width": 360,
+        "height": 360,
+        "canvasWidth": 360,
+        "canvasHeight": 360,
         "frames": [
           {
             "x": 0,
             "y": 0,
-            "width": 887,
-            "height": 887,
-            "offsetX": 0,
-            "offsetY": 0
-          },
-          {
-            "x": 0,
-            "y": 0,
-            "width": 887,
-            "height": 887,
-            "offsetX": 0,
-            "offsetY": 0
-          },
-          {
-            "x": 0,
-            "y": 0,
-            "width": 887,
-            "height": 887,
-            "offsetX": 0,
-            "offsetY": 0
-          },
-          {
-            "x": 0,
-            "y": 0,
-            "width": 887,
-            "height": 887,
-            "offsetX": 0,
-            "offsetY": 0
-          },
-          {
-            "x": 0,
-            "y": 0,
-            "width": 887,
-            "height": 887,
-            "offsetX": 0,
-            "offsetY": 0
-          },
-          {
-            "x": 0,
-            "y": 0,
-            "width": 887,
-            "height": 887,
-            "offsetX": 0,
-            "offsetY": 0
-          },
-          {
-            "x": 0,
-            "y": 0,
-            "width": 887,
-            "height": 887,
-            "offsetX": 0,
-            "offsetY": 0
-          },
-          {
-            "x": 0,
-            "y": 0,
-            "width": 887,
-            "height": 887,
+            "width": 360,
+            "height": 360,
             "offsetX": 0,
             "offsetY": 0
           }
@@ -2134,336 +2250,358 @@
           }
         ]
       }
-    }
+    },
+    "resting2": {
+      "src": "/assets/sprites/g04-chibi02-rest02.png",
+      "fps": 7.185628742514971,
+      "atlas": {
+        "width": 1440,
+        "height": 1080,
+        "canvasWidth": 360,
+        "canvasHeight": 360,
+        "frames": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 360,
+            "y": 0,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 720,
+            "y": 0,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1080,
+            "y": 0,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 360,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 360,
+            "y": 360,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 720,
+            "y": 360,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1080,
+            "y": 360,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 720,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 360,
+            "y": 720,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 720,
+            "y": 720,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1080,
+            "y": 720,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      },
+      "flipX": false
+    },
+    "design": "chibi02-v01"
   },
   "gibreal05": {
     "icon": "/assets/sprites/gibreal05-icon-v1.png",
-    "label": "GibReaL05 \u00b7 Mac02 operations agent",
-    "description": "Pink bob, emerald eyes, sage hoodie and silver robotic arms. Awkward seated terminal work, cheerful leader-desk resting, and an inactive floor pose.",
+    "label": "GibReaL05 · Mac02 operations agent",
+    "description": "Pink bob, emerald eyes, sage hoodie and silver robotic arms. Right-chair terminal work, a leader-desk rest, a window soda break and a floor still.",
     "working": {
-      "src": "/assets/sprites/gibreal05-eight-v1.png",
-      "fps": 6.153846153846154,
+      "src": "/assets/sprites/gibreal05-working-candidate-36-surprise-atlas.png",
+      "fps": 9.23076923076923,
       "atlas": {
-        "width": 1254,
-        "height": 1254,
+        "width": 1376,
+        "height": 1032,
         "canvasWidth": 344,
         "canvasHeight": 344,
         "frames": [
           {
             "x": 0,
             "y": 0,
-            "width": 315,
+            "width": 344,
             "height": 344,
-            "offsetX": -28,
-            "offsetY": -5
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 315,
+            "x": 344,
             "y": 0,
-            "width": 310,
+            "width": 344,
             "height": 344,
-            "offsetX": -10,
-            "offsetY": -5
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 625,
+            "x": 688,
             "y": 0,
-            "width": 312,
+            "width": 344,
             "height": 344,
-            "offsetX": -4,
-            "offsetY": -5
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 937,
+            "x": 1032,
             "y": 0,
-            "width": 317,
+            "width": 344,
             "height": 344,
-            "offsetX": -8,
-            "offsetY": -5
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
             "x": 0,
             "y": 344,
-            "width": 315,
-            "height": 326,
-            "offsetX": -28,
-            "offsetY": 14
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 315,
+            "x": 344,
             "y": 344,
-            "width": 310,
-            "height": 326,
-            "offsetX": -10,
-            "offsetY": 14
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 625,
+            "x": 688,
             "y": 344,
-            "width": 312,
-            "height": 326,
-            "offsetX": -4,
-            "offsetY": 14
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 937,
+            "x": 1032,
             "y": 344,
-            "width": 317,
-            "height": 326,
-            "offsetX": -8,
-            "offsetY": 14
-          }
-        ]
-      },
-      "halo": {
-        "src": "/assets/items/halo-b.png",
-        "variant": "B",
-        "imageWidth": 1536,
-        "imageHeight": 1024,
-        "crop": [
-          25,
-          135,
-          1486,
-          735
-        ],
-        "width": 101.5,
-        "height": 50.05,
-        "positions": [
-          {
-            "x": 136.25,
-            "y": -36.05
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 135.25,
-            "y": -37.05
+            "x": 0,
+            "y": 688,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 139.25,
-            "y": -37.05
+            "x": 344,
+            "y": 688,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 142.25,
-            "y": -37.05
+            "x": 688,
+            "y": 688,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 136.25,
-            "y": -27.049999999999997
-          },
-          {
-            "x": 135.25,
-            "y": -28.049999999999997
-          },
-          {
-            "x": 139.25,
-            "y": -28.049999999999997
-          },
-          {
-            "x": 142.25,
-            "y": -28.049999999999997
+            "x": 1032,
+            "y": 688,
+            "width": 344,
+            "height": 344,
+            "offsetX": 0,
+            "offsetY": 0
           }
         ]
       }
     },
     "resting": {
-      "src": "/assets/sprites/gibreal05-eight-v1.png",
-      "fps": 6.153846153846154,
+      "src": "/assets/sprites/g05-chibi02-rest01.png",
+      "fps": 7.18562874251497,
       "atlas": {
-        "width": 1254,
-        "height": 1254,
+        "width": 1376,
+        "height": 1182,
         "canvasWidth": 344,
-        "canvasHeight": 344,
+        "canvasHeight": 394,
         "frames": [
           {
             "x": 0,
-            "y": 670,
-            "width": 315,
-            "height": 292,
-            "offsetX": -5,
-            "offsetY": 28
+            "y": 0,
+            "width": 344,
+            "height": 394,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 315,
-            "y": 670,
-            "width": 310,
-            "height": 292,
-            "offsetX": 12,
-            "offsetY": 28
+            "x": 344,
+            "y": 0,
+            "width": 344,
+            "height": 394,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 625,
-            "y": 670,
-            "width": 312,
-            "height": 292,
-            "offsetX": 14,
-            "offsetY": 28
+            "x": 688,
+            "y": 0,
+            "width": 344,
+            "height": 394,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 937,
-            "y": 670,
-            "width": 317,
-            "height": 292,
-            "offsetX": 14,
-            "offsetY": 28
+            "x": 1032,
+            "y": 0,
+            "width": 344,
+            "height": 394,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
             "x": 0,
-            "y": 962,
-            "width": 315,
-            "height": 292,
-            "offsetX": -5,
-            "offsetY": 31
+            "y": 394,
+            "width": 344,
+            "height": 394,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 315,
-            "y": 962,
-            "width": 310,
-            "height": 292,
-            "offsetX": 12,
-            "offsetY": 31
+            "x": 344,
+            "y": 394,
+            "width": 344,
+            "height": 394,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 625,
-            "y": 962,
-            "width": 312,
-            "height": 292,
-            "offsetX": 14,
-            "offsetY": 31
+            "x": 688,
+            "y": 394,
+            "width": 344,
+            "height": 394,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 937,
-            "y": 962,
-            "width": 317,
-            "height": 292,
-            "offsetX": 14,
-            "offsetY": 31
-          }
-        ]
-      },
-      "halo": {
-        "src": "/assets/items/halo-a-deep-blue.png",
-        "variant": "A",
-        "imageWidth": 1024,
-        "imageHeight": 1536,
-        "crop": [
-          90,
-          600,
-          840,
-          382
-        ],
-        "width": 101.5,
-        "height": 46.2,
-        "positions": [
-          {
-            "x": 114.25,
-            "y": -8.200000000000003
+            "x": 1032,
+            "y": 394,
+            "width": 344,
+            "height": 394,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 120.25,
-            "y": -6.200000000000003
+            "x": 0,
+            "y": 788,
+            "width": 344,
+            "height": 394,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 119.25,
-            "y": -10.200000000000003
+            "x": 344,
+            "y": 788,
+            "width": 344,
+            "height": 394,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 114.25,
-            "y": -12.200000000000003
+            "x": 688,
+            "y": 788,
+            "width": 344,
+            "height": 394,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 114.25,
-            "y": -9.200000000000003
-          },
-          {
-            "x": 120.25,
-            "y": -8.200000000000003
-          },
-          {
-            "x": 119.25,
-            "y": -10.200000000000003
-          },
-          {
-            "x": 114.25,
-            "y": -9.200000000000003
+            "x": 1032,
+            "y": 788,
+            "width": 344,
+            "height": 394,
+            "offsetX": 0,
+            "offsetY": 0
           }
         ]
       }
     },
     "ceased": {
-      "src": "/assets/sprites/gibreal05-static-v1.png",
+      "src": "/assets/sprites/g05-chibi02-cease01.png",
       "fps": 1,
-      "still": true,
       "atlas": {
-        "width": 1774,
-        "height": 887,
-        "canvasWidth": 1000,
-        "canvasHeight": 1000,
+        "width": 400,
+        "height": 400,
+        "canvasWidth": 400,
+        "canvasHeight": 400,
         "frames": [
           {
-            "x": 120,
-            "y": 460,
-            "width": 940,
+            "x": 0,
+            "y": 0,
+            "width": 400,
             "height": 400,
-            "offsetX": 30,
-            "offsetY": 570
-          },
-          {
-            "x": 120,
-            "y": 460,
-            "width": 940,
-            "height": 400,
-            "offsetX": 30,
-            "offsetY": 570
-          },
-          {
-            "x": 120,
-            "y": 460,
-            "width": 940,
-            "height": 400,
-            "offsetX": 30,
-            "offsetY": 570
-          },
-          {
-            "x": 120,
-            "y": 460,
-            "width": 940,
-            "height": 400,
-            "offsetX": 30,
-            "offsetY": 570
-          },
-          {
-            "x": 120,
-            "y": 460,
-            "width": 940,
-            "height": 400,
-            "offsetX": 30,
-            "offsetY": 570
-          },
-          {
-            "x": 120,
-            "y": 460,
-            "width": 940,
-            "height": 400,
-            "offsetX": 30,
-            "offsetY": 570
-          },
-          {
-            "x": 120,
-            "y": 460,
-            "width": 940,
-            "height": 400,
-            "offsetX": 30,
-            "offsetY": 570
-          },
-          {
-            "x": 120,
-            "y": 460,
-            "width": 940,
-            "height": 400,
-            "offsetX": 30,
-            "offsetY": 570
+            "offsetX": 0,
+            "offsetY": 0
           }
         ]
-      }
+      },
+      "still": true
     },
     "communicating": {
       "src": "/assets/sprites/gibreal05-static-v1.png",
@@ -2485,331 +2623,354 @@
           }
         ]
       }
+    },
+    "design": "chibi02-v01",
+    "resting2": {
+      "src": "/assets/sprites/g05-chibi02-rest02.png",
+      "fps": 6.153846153846154,
+      "atlas": {
+        "width": 1600,
+        "height": 1236,
+        "canvasWidth": 400,
+        "canvasHeight": 412,
+        "frames": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 400,
+            "height": 412,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 400,
+            "y": 0,
+            "width": 400,
+            "height": 412,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 800,
+            "y": 0,
+            "width": 400,
+            "height": 412,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1200,
+            "y": 0,
+            "width": 400,
+            "height": 412,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 412,
+            "width": 400,
+            "height": 412,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 400,
+            "y": 412,
+            "width": 400,
+            "height": 412,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 800,
+            "y": 412,
+            "width": 400,
+            "height": 412,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1200,
+            "y": 412,
+            "width": 400,
+            "height": 412,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 824,
+            "width": 400,
+            "height": 412,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 400,
+            "y": 824,
+            "width": 400,
+            "height": 412,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 800,
+            "y": 824,
+            "width": 400,
+            "height": 412,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1200,
+            "y": 824,
+            "width": 400,
+            "height": 412,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      },
+      "frameDurationsMs": [
+        139,
+        139,
+        420,
+        139,
+        139,
+        139,
+        139,
+        139,
+        139,
+        140,
+        139,
+        139
+      ]
     }
   },
   "muv01": {
     "icon": "/assets/sprites/muv01-icon-v1.png",
-    "label": "Muv01 \u00b7 Mac02 team lead",
-    "description": "Silver bob, orange-red eyes and a fitted black-and-gold uniform with plain shoulders. No cape or epaulettes. Terminal work, a window call and sleeping in the leader chair.",
+    "label": "Muv01 · Mac02 team lead",
+    "description": "Silver bob, orange-red eyes and a fitted black-and-gold uniform. In her working pose Muv01 wears gold epaulettes and operates a cyan terminal in the leader chair.",
     "working": {
-      "src": "/assets/sprites/muv01-eight-v1.png",
-      "fps": 6.153846153846154,
+      "src": "/assets/sprites/m01-chibi02-work01.png",
+      "fps": 7.185628742514971,
       "atlas": {
-        "width": 1246,
-        "height": 1263,
-        "canvasWidth": 344,
-        "canvasHeight": 344,
+        "width": 696,
+        "height": 960,
+        "canvasWidth": 360,
+        "canvasHeight": 360,
         "frames": [
           {
             "x": 0,
             "y": 0,
-            "width": 320,
-            "height": 326,
-            "offsetX": -46,
-            "offsetY": 13
+            "width": 174,
+            "height": 320,
+            "offsetX": 114,
+            "offsetY": 31
           },
           {
-            "x": 320,
+            "x": 174,
             "y": 0,
-            "width": 305,
-            "height": 326,
-            "offsetX": -21,
-            "offsetY": 13
+            "width": 174,
+            "height": 320,
+            "offsetX": 114,
+            "offsetY": 31
           },
           {
-            "x": 625,
+            "x": 348,
             "y": 0,
-            "width": 305,
-            "height": 326,
-            "offsetX": -23,
-            "offsetY": 13
+            "width": 174,
+            "height": 320,
+            "offsetX": 114,
+            "offsetY": 31
           },
           {
-            "x": 930,
+            "x": 522,
             "y": 0,
-            "width": 316,
-            "height": 326,
-            "offsetX": -26,
-            "offsetY": 13
+            "width": 174,
+            "height": 320,
+            "offsetX": 114,
+            "offsetY": 31
           },
           {
             "x": 0,
-            "y": 326,
-            "width": 320,
-            "height": 310,
-            "offsetX": -46,
-            "offsetY": 25
+            "y": 320,
+            "width": 174,
+            "height": 320,
+            "offsetX": 114,
+            "offsetY": 31
           },
           {
-            "x": 320,
-            "y": 326,
-            "width": 305,
-            "height": 310,
-            "offsetX": -21,
-            "offsetY": 25
+            "x": 174,
+            "y": 320,
+            "width": 174,
+            "height": 320,
+            "offsetX": 114,
+            "offsetY": 31
           },
           {
-            "x": 625,
-            "y": 326,
-            "width": 305,
-            "height": 310,
-            "offsetX": -23,
-            "offsetY": 25
+            "x": 348,
+            "y": 320,
+            "width": 174,
+            "height": 320,
+            "offsetX": 114,
+            "offsetY": 31
           },
           {
-            "x": 930,
-            "y": 326,
-            "width": 316,
-            "height": 310,
-            "offsetX": -26,
-            "offsetY": 25
+            "x": 522,
+            "y": 320,
+            "width": 174,
+            "height": 320,
+            "offsetX": 114,
+            "offsetY": 31
+          },
+          {
+            "x": 0,
+            "y": 640,
+            "width": 174,
+            "height": 320,
+            "offsetX": 114,
+            "offsetY": 31
+          },
+          {
+            "x": 174,
+            "y": 640,
+            "width": 174,
+            "height": 320,
+            "offsetX": 114,
+            "offsetY": 31
+          },
+          {
+            "x": 348,
+            "y": 640,
+            "width": 174,
+            "height": 320,
+            "offsetX": 114,
+            "offsetY": 31
+          },
+          {
+            "x": 522,
+            "y": 640,
+            "width": 174,
+            "height": 320,
+            "offsetX": 114,
+            "offsetY": 31
           }
         ]
       },
-      "halo": {
-        "src": "/assets/items/halo-b.png",
-        "variant": "B",
-        "imageWidth": 1536,
-        "imageHeight": 1024,
-        "crop": [
-          25,
-          135,
-          1486,
-          735
-        ],
-        "width": 101.5,
-        "height": 50.05,
-        "positions": [
-          {
-            "x": 121.25,
-            "y": -23.049999999999997
-          },
-          {
-            "x": 121.25,
-            "y": -23.049999999999997
-          },
-          {
-            "x": 121.25,
-            "y": -23.049999999999997
-          },
-          {
-            "x": 121.25,
-            "y": -23.049999999999997
-          },
-          {
-            "x": 121.25,
-            "y": -16.049999999999997
-          },
-          {
-            "x": 121.25,
-            "y": -16.049999999999997
-          },
-          {
-            "x": 121.25,
-            "y": -16.049999999999997
-          },
-          {
-            "x": 121.25,
-            "y": -16.049999999999997
-          }
-        ]
+      "anger": {
+        "x": 233,
+        "y": 8
       }
     },
     "resting": {
-      "src": "/assets/sprites/muv01-eight-v1.png",
-      "fps": 6.153846153846154,
+      "src": "/assets/sprites/m01-chibi02-rest01.png",
+      "fps": 7.185628742514971,
       "atlas": {
-        "width": 1246,
-        "height": 1263,
-        "canvasWidth": 344,
-        "canvasHeight": 344,
+        "width": 1600,
+        "height": 1200,
+        "canvasWidth": 400,
+        "canvasHeight": 400,
         "frames": [
           {
             "x": 0,
-            "y": 636,
-            "width": 320,
-            "height": 293,
+            "y": 0,
+            "width": 400,
+            "height": 400,
             "offsetX": 0,
-            "offsetY": 43
+            "offsetY": 0
           },
           {
-            "x": 320,
-            "y": 636,
-            "width": 305,
-            "height": 293,
-            "offsetX": 6,
-            "offsetY": 43
+            "x": 400,
+            "y": 0,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 625,
-            "y": 636,
-            "width": 305,
-            "height": 293,
-            "offsetX": 7,
-            "offsetY": 43
+            "x": 800,
+            "y": 0,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 930,
-            "y": 636,
-            "width": 316,
-            "height": 293,
-            "offsetX": 10,
-            "offsetY": 43
+            "x": 1200,
+            "y": 0,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
             "x": 0,
-            "y": 929,
-            "width": 320,
-            "height": 334,
-            "offsetX": 3,
-            "offsetY": 37
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 320,
-            "y": 929,
-            "width": 305,
-            "height": 334,
-            "offsetX": 9,
-            "offsetY": 37
+            "x": 400,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 625,
-            "y": 929,
-            "width": 305,
-            "height": 334,
-            "offsetX": 11,
-            "offsetY": 37
+            "x": 800,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 930,
-            "y": 929,
-            "width": 316,
-            "height": 334,
-            "offsetX": 11,
-            "offsetY": 37
-          }
-        ]
-      },
-      "halo": {
-        "src": "/assets/items/halo-a-deep-blue.png",
-        "variant": "A",
-        "imageWidth": 1024,
-        "imageHeight": 1536,
-        "crop": [
-          90,
-          600,
-          840,
-          382
-        ],
-        "width": 101.5,
-        "height": 46.2,
-        "positions": [
-          {
-            "x": 121.25,
-            "y": 3.799999999999997
+            "x": 1200,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 121.25,
-            "y": 3.799999999999997
+            "x": 0,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           },
           {
-            "x": 121.25,
-            "y": 3.799999999999997
-          },
-          {
-            "x": 121.25,
-            "y": 3.799999999999997
-          },
-          {
-            "x": 121.25,
-            "y": -1.2000000000000028
-          },
-          {
-            "x": 121.25,
-            "y": -1.2000000000000028
-          },
-          {
-            "x": 121.25,
-            "y": -1.2000000000000028
-          },
-          {
-            "x": 121.25,
-            "y": -1.2000000000000028
+            "x": 400,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
           }
         ]
       }
     },
     "ceased": {
-      "src": "/assets/sprites/muv01-static-v1.png",
+      "src": "/assets/sprites/m01-chibi02-cease01.png",
       "fps": 1,
       "still": true,
       "atlas": {
-        "width": 1774,
-        "height": 887,
-        "canvasWidth": 887,
-        "canvasHeight": 887,
+        "width": 360,
+        "height": 360,
+        "canvasWidth": 360,
+        "canvasHeight": 360,
         "frames": [
           {
             "x": 0,
             "y": 0,
-            "width": 887,
-            "height": 887,
-            "offsetX": 0,
-            "offsetY": 0
-          },
-          {
-            "x": 0,
-            "y": 0,
-            "width": 887,
-            "height": 887,
-            "offsetX": 0,
-            "offsetY": 0
-          },
-          {
-            "x": 0,
-            "y": 0,
-            "width": 887,
-            "height": 887,
-            "offsetX": 0,
-            "offsetY": 0
-          },
-          {
-            "x": 0,
-            "y": 0,
-            "width": 887,
-            "height": 887,
-            "offsetX": 0,
-            "offsetY": 0
-          },
-          {
-            "x": 0,
-            "y": 0,
-            "width": 887,
-            "height": 887,
-            "offsetX": 0,
-            "offsetY": 0
-          },
-          {
-            "x": 0,
-            "y": 0,
-            "width": 887,
-            "height": 887,
-            "offsetX": 0,
-            "offsetY": 0
-          },
-          {
-            "x": 0,
-            "y": 0,
-            "width": 887,
-            "height": 887,
-            "offsetX": 0,
-            "offsetY": 0
-          },
-          {
-            "x": 0,
-            "y": 0,
-            "width": 887,
-            "height": 887,
+            "width": 360,
+            "height": 360,
             "offsetX": 0,
             "offsetY": 0
           }
@@ -2836,11 +2997,120 @@
           }
         ]
       }
-    }
+    },
+    "resting2": {
+      "src": "/assets/sprites/m01-chibi02-rest02.png",
+      "fps": 7.185628742514971,
+      "atlas": {
+        "width": 1440,
+        "height": 1080,
+        "canvasWidth": 360,
+        "canvasHeight": 360,
+        "frames": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 360,
+            "y": 0,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 720,
+            "y": 0,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1080,
+            "y": 0,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 360,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 360,
+            "y": 360,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 720,
+            "y": 360,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1080,
+            "y": 360,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 720,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 360,
+            "y": 720,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 720,
+            "y": 720,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1080,
+            "y": 720,
+            "width": 360,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      }
+    },
+    "design": "chibi02-v01"
   },
   "bbmango02": {
     "icon": "/assets/sprites/bbmango02-icon-v1-hair-gold-v1.png",
-    "label": "BBMango02 \u00b7 Mango archivist",
+    "label": "BBMango02 · Mango archivist",
     "description": "Honey-gold side ponytail, red glasses and a white-and-gold floral uniform. Paper files, bored window-gazing and a motionless fallen-glasses pose.",
     "working": {
       "src": "/assets/sprites/bbmango02-working-twelve-v10-hair-gold-v1.png",

@@ -1,45 +1,52 @@
 {
   "gibreal01": {
-    "working": "Standing, operating a holographic projection screen. No smile or facial expression.",
-    "resting": "Sitting in a chair watching a romantic sunset movie with a couple holding hands, drinking cola through a straw; heart icon overhead. No facial expression.",
-    "ceased": "Sitting motionless in a chair with head lowered. No facial expression.",
+    "working": "Standing holographic terminal · single-arm tap",
+    "resting": "Seated with cola and a sunset movie",
+    "ceased": "Seated still · eyes closed and head lowered",
     "communicating": "No separate animation; neutral still pose.",
-    "unknown": "Activity unknown; showing the ceased pose. Sitting motionless in a chair with head lowered. No facial expression."
+    "unknown": "Activity unknown in preview. Seated still · eyes closed and head lowered",
+    "working2": "Standing holographic terminal · alternating wrist taps",
+    "resting2": "Seated, eyes closed · gentle head dip"
   },
   "gibreal02": {
-    "working": "Standing, holding and reading a pad; one hand adjusting glasses.",
-    "resting": "Sitting in a chair, reading a holographic projection screen.",
-    "ceased": "Standing motionless with a bowed back, slumped shoulders and lowered head; eyes dark and unlit.",
+    "working": "Standing with graphite pad · glasses nudge and projected data sheet",
+    "resting": "Seated with a book, glancing up to read a holographic page projected from her glasses.",
+    "ceased": "Standing still · head lowered and eyes open",
     "communicating": "No separate animation; neutral still pose.",
-    "unknown": "Activity unknown; showing the ceased pose. Standing motionless with a bowed back, slumped shoulders and lowered head; eyes dark and unlit."
+    "unknown": "Activity unknown in preview. Standing still · head lowered and eyes open",
+    "resting2": "Seated reading · glances toward the cyan indicator and blinks"
   },
   "gibreal03": {
-    "working": "Seated on the Mac01 right-hand chair, neck cable connected to the adjacent server rack; holographic screen, hands resting in lap.",
-    "resting": "Standing in front of a server rack, checking the infrastructure.",
-    "ceased": "Knees bent inward together, lower legs folded outward to either side, feet pointing away from hips; slumped shoulders, upper body hunched, head lowered.",
+    "working": "Seated neural link · reads a diagnostic display and blinks",
+    "resting": "Standing by the rack · glances at a galaxy map",
+    "ceased": "Folded-leg floor still · eyes closed and head lowered",
     "communicating": "No separate animation; neutral still pose.",
-    "unknown": "Activity unknown; showing the ceased pose. Knees bent inward together, lower legs folded outward to either side, feet pointing away from hips; slumped shoulders, upper body hunched, head lowered."
+    "unknown": "Activity unknown in preview. Folded-leg floor still · eyes closed and head lowered",
+    "resting2": "Standing by the rack · raises and lowers a ringed planet"
   },
   "muv01": {
-    "working": "Standing to the right of the leader desk, operating holographic controls facing left; Halo B and anger symbol.",
-    "resting": "Standing by the Mac02 window, holding one ear while speaking; Halo A and ellipsis.",
-    "ceased": "Sleeping in the Mac02 leader chair with eyes closed; ZZZ overhead.",
+    "working": "Seated in the Mac02 leader chair, facing front and scrolling a wide cyan holographic display with a touchless upward flick and an anger icon overhead.",
+    "resting": "Standing by the Mac02 window with one hand to her earpiece, she listens, nods and replies.",
+    "resting2": "Sleeping in the Mac02 leader chair, she breathes and dips her head gently. ZZZ overhead.",
+    "ceased": "Still sleeping in the Mac02 leader chair with eyes closed. ZZZ overhead.",
     "communicating": "No separate animation; neutral still pose.",
-    "unknown": "Activity unknown; showing the ceased pose. Sleeping in the Mac02 leader chair with eyes closed; ZZZ overhead."
+    "unknown": "Activity unknown in the art preview. The ceased pose shows her asleep in the Mac02 leader chair."
   },
   "gibreal04": {
-    "working": "Facing right, operating the holographic terminal; Halo B.",
-    "resting": "Resting shyly in a random open spot on the left side of the office; blue halo.",
-    "ceased": "Sitting in a chair with head lowered, doing nothing.",
+    "working": "Seated in the left chair, she looks down at the holographic keys, blinks, and looks back up with a shy smile. Halo B.",
+    "resting": "Standing shyly on the left office floor, she peeks to the right with her hands tucked close, blinks, and eases back. Blue halo.",
+    "ceased": "Seated in the left chair with head lowered and eyes closed.",
     "communicating": "No separate animation; neutral still pose.",
-    "unknown": "Activity unknown; showing the ceased pose. Sitting in a chair with head lowered, doing nothing."
+    "unknown": "Activity unknown in the art preview. Seated in the left chair with head lowered and eyes closed.",
+    "resting2": "Seated in the left chair with eyes closed and hands on her thighs, she dips her head slightly and settles."
   },
   "gibreal05": {
-    "working": "Seated on the Mac02 right chair, operating a holographic terminal awkwardly; Halo B.",
-    "resting": "Sitting on the front-right edge of the leader desk, happily swinging her feet; heart and Halo A overhead.",
-    "ceased": "Lying motionless on the right office floor with eyes closed.",
+    "working": "Seated on the Mac02 right chair, facing left. She taps the holographic terminal, draws back in surprise, then smiles and returns a fingertip to her chin.",
+    "resting": "Seated on the leader desk · shy smile and rising heart",
+    "ceased": "Lying still on the office floor",
     "communicating": "No separate animation; neutral still pose.",
-    "unknown": "Activity unknown; showing the ceased pose. Lying motionless on the right office floor with eyes closed."
+    "unknown": "Activity unknown in preview. Lying still on the office floor",
+    "resting2": "By the window · sips melon soda, looks out and turns back"
   },
   "bbmango01": {
     "working": "Standing, holding a large cardboard box in front of her; sweating icon overhead.",
