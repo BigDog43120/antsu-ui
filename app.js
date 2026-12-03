@@ -638,7 +638,7 @@ async function loadState(){
 }
 async function init(){
  // The public roster is bundled with the UI so visitors can enter even if the API is unreachable.
- const responses=await Promise.all(['./demo-state.json','./sprite-manifest.json?v=chibi02-v01-r3','./action-manifest.json?v=chibi02-v01-r3'].map(url=>fetch(url)));
+ const responses=await Promise.all(['./demo-state.json','./sprite-manifest.json?v=chibi02-v01-r4','./action-manifest.json?v=chibi02-v01-r4'].map(url=>fetch(url)));
  if(responses.some(r=>!r.ok))throw Error('UI assets could not be loaded.');
  const [roster,sprites,actions]=await Promise.all(responses.map(r=>r.json()));
  publicState=roster;
