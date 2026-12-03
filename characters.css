@@ -28,11 +28,11 @@
    the figure's layout, so the placement coordinates always refer to her feet. */
 .pixel-room .scene-agent.placed-agent{width:var(--actor-width);margin:0;gap:0;transform:translate(-50%,-97%);z-index:7}
 .pixel-room .placed-agent .actor-atlas{width:100%;height:auto;aspect-ratio:var(--atlas-aspect,320/336);filter:drop-shadow(1px 2px 0 #251e2633)}
-/* Chibi02 sprites display at 80% of the comparison preset size. */
+/* Chibi02 sprites display at 88% of the comparison preset size. */
 .preset-avatar,.preset-room{--preset-scale:.66}
 @media(max-height:740px){.preset-avatar,.preset-room{--preset-scale:.48}}
 @media(max-width:580px){.preset-avatar,.preset-room{--preset-scale:.46}}
-.preset-avatar{--preset-width:calc(var(--preset-canvas-width) * var(--preset-scale) * .8)}
+.preset-avatar{--preset-width:calc(var(--preset-canvas-width) * var(--preset-scale) * .88)}
 /* Leave room for fixed-size sprites at the far wall, even on a narrow display. */
 .preset-room{overflow-x:auto}
 .preset-room>.room-scene{min-width:calc(1536px * var(--preset-scale))}
