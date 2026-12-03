@@ -423,10 +423,9 @@ function roomPreviewButtons(a){
  }).join('');
 }
 function roomPage(m,animations){
- const a=agentsOf(m.id),scene=roomScene(m,animations);
- const room=m.room==='mango'?scene:`<div class="preset-room" data-room="${m.id}" role="region" aria-label="${escapeHTML(m.name)} room view" tabindex="0">${scene}</div>`;
+ const a=agentsOf(m.id);
  return `<div class="page room-page"><div class="page-eyebrow">02 / FLOOR ${String(m.floor).padStart(2,'0')} / ${escapeHTML(m.name.toUpperCase())}</div><div class="page-title-row"><div><h1>${escapeHTML(m.name)} <span>· ${escapeHTML(m.label)}</span></h1><p>A pixel-art workspace for ${a.length} agents. Select an agent to open their dossier.</p></div><span class="pill-outline">${m.connection==='online'?'● NODE CONNECTED':m.connection==='offline'?'◌ NO RECENT REPORT':'◇ PREVIEW ENVIRONMENT'}</span></div>
- <div class="room-grid"><div class="room-main"><div class="panel-title"><span>◈ ${escapeHTML(m.name.toUpperCase())} / PIXEL ROOM</span><div class="scene-tools"><button class="motion-toggle" id="actors-toggle" aria-pressed="${S.showActors}" aria-label="Character avatars">${S.showActors?'Hide avatars':'Show avatars'}</button><button class="motion-toggle" id="motion-toggle" aria-pressed="${S.motion}" aria-label="Ambient animation">${S.motion?'Ⅱ Pause motion':'▷ Play motion'}</button></div></div>${room}<div class="room-caption">Original room art · Ambient effects are decorative · All nine agent avatars have custom sprites and portraits.</div></div>
+ <div class="room-grid"><div class="room-main"><div class="panel-title"><span>◈ ${escapeHTML(m.name.toUpperCase())} / PIXEL ROOM</span><div class="scene-tools"><button class="motion-toggle" id="actors-toggle" aria-pressed="${S.showActors}" aria-label="Character avatars">${S.showActors?'Hide avatars':'Show avatars'}</button><button class="motion-toggle" id="motion-toggle" aria-pressed="${S.motion}" aria-label="Ambient animation">${S.motion?'Ⅱ Pause motion':'▷ Play motion'}</button></div></div>${roomScene(m,animations)}<div class="room-caption">Original room art · Ambient effects are decorative · All nine agent avatars have custom sprites and portraits.</div></div>
  <div class="machine-side"><div class="panel-title"><span>▣ MACHINE STATUS</span><span class="conn ${m.connection}">${m.connection.toUpperCase()}</span></div><div class="machine-details">${machineFacts(m)}${storageRows(m.telemetry||{})}<div class="machine-metrics"><div><span>HOST</span><b>${fmt(m.telemetry.hostname)}</b></div><div><span>RAM LOAD</span><b>${m.telemetry.memoryUsedPercent===undefined?'—':`${fmt(m.telemetry.memoryUsedPercent)}%`}</b></div><div><span>LAST CONTACT</span><b>${m.lastSeen?new Date(m.lastSeen).toLocaleTimeString('en-GB',{timeZone:'Asia/Tokyo'})+' JST':'NEVER'}</b></div></div></div></div></div>
  <div class="section-heading"><div><h2>Room personnel</h2><p>Choose a status to preview its animations.</p></div></div>
  <div class="personnel-grid">${a.map(x=>`<div class="personnel-card"><div class="personnel-heading"><a href="#/agents/${x.id}">${avatar(x,'p-avatar')}<span><b>${escapeHTML(x.name)}</b><small>${escapeHTML(x.position)}</small></span></a>${statusTag(x)}</div><p>${escapeHTML(agentStatus(x)==='unknown'&&x.source!=='demo'?'Current activity is unknown.':ACTION[x.id]?.[animations.get(x.id)]||'No scene mapping')}</p>${S.sprites?.[x.id]?.icon?`<a class="sprite-studio-link" href="#/characters/${x.id}">View animation study ↗</a>`:''}<div class="state-controls" role="group" aria-label="Preview ${escapeHTML(x.name)} state">${roomPreviewButtons(x)}</div></div>`).join('')}</div></div>`;
@@ -513,10 +512,7 @@ function render(){
  else if(r.kind==='profiles')content=agent(r.id)?profilePage(agent(r.id)):notFound();
  else content=notFound();
  const focused=document.activeElement;const focusKey=focused?.dataset;
- const viewport=$('.preset-room');
- const roomScroll=r.kind==='machines'&&viewport?.dataset?.room===r.id?viewport.scrollLeft:null;
  $('#app').innerHTML=`<a class="skip-link" href="#main-content">Skip to content</a><div class="app-shell">${sidebar()}<div class="main-shell">${header()}<main id="main-content"><div class="hosted-preview-banner" role="status">${S.data.demo?'PUBLIC VIEW · OPEN PRIVATE VIEW FOR LIVE STATUS':'CLOUD STATUS · THREE INDEPENDENT MACS'}</div>${S.refreshError?'<div class="connection-warning" role="status">Live status is unavailable. You can still browse the tower.</div>':''}${content}</main><footer>ANTSU CONTROL INTERFACE <span>3 MACHINES / 9 AGENTS / 1 WORLD</span><span>A/0</span></footer></div></div>`;
- if(roomScroll!==null)$('.preset-room').scrollLeft=roomScroll;
  watchNeuralWire();
  $('#menu-toggle')?.addEventListener('click',()=>{S.navOpen=!S.navOpen;render()});
  document.querySelectorAll('[data-theme]').forEach(el=>el.addEventListener('click',()=>themeStorage(el.dataset.theme)));
@@ -638,7 +634,7 @@ async function loadState(){
 }
 async function init(){
  // The public roster is bundled with the UI so visitors can enter even if the API is unreachable.
- const responses=await Promise.all(['./demo-state.json','./sprite-manifest.json?v=chibi02-v01-r5','./action-manifest.json?v=chibi02-v01-r5'].map(url=>fetch(url)));
+ const responses=await Promise.all(['./demo-state.json','./sprite-manifest.json?v=chibi02-v01-r6','./action-manifest.json?v=chibi02-v01-r6'].map(url=>fetch(url)));
  if(responses.some(r=>!r.ok))throw Error('UI assets could not be loaded.');
  const [roster,sprites,actions]=await Promise.all(responses.map(r=>r.json()));
  publicState=roster;
