@@ -49,7 +49,7 @@
     "resting2": "By the window · sips melon soda, looks out and turns back"
   },
   "bbmango01": {
-    "working": "Standing, holding a large cardboard box in front of her; sweating icon overhead.",
+    "working": "Sitting sideways on her assigned office chair, working hard at a holographic screen with a confused expression throughout all12 frames.",
     "resting": "Seated on her assigned office chair, relaxing with a gentle blink and small breathing movement.",
     "ceased": "Sitting, eyes white, ghost leaving mouth; completely exhausted.",
     "communicating": "No separate animation; neutral still pose.",
@@ -68,5 +68,26 @@
     "ceased": "Sitting motionless on her office chair, eyes closed, strained ω smile, purple forehead shading and a tiny blood trickle connected to the mouth corner.",
     "communicating": "No separate animation; neutral still pose.",
     "unknown": "Activity unknown; showing the ceased pose. Sitting motionless on her office chair, eyes closed, strained ω smile, purple forehead shading and a tiny blood trickle connected to the mouth corner."
+  },
+  "gibreal06": {
+    "working": "Seated at the terminal, tapping holographic controls and smiling.",
+    "resting": "Kneeling in seiza, stirring coffee and taking a sip.",
+    "ceased": "Standing after spilling coffee.",
+    "communicating": "Opening working pose held as a still.",
+    "unknown": "Activity unknown. Standing after spilling coffee."
+  },
+  "gibreal07": {
+    "working": "Standing, reading two pads, then dropping and retrieving them.",
+    "resting": "Kneeling in seiza on the left cushion, smiling and blinking at the tea table.",
+    "ceased": "Lying belly-down with spiral eyes and a bead of drool.",
+    "communicating": "Opening working pose held as a still.",
+    "unknown": "Activity unknown. Lying belly-down with spiral eyes and a bead of drool."
+  },
+  "gibreal08": {
+    "working": "Searching the bookshelf and revealing a holographic plant.",
+    "resting": "Kneeling in seiza on the right cushion and adjusting a flowering branch.",
+    "ceased": "Sleeping in seiza with her head bowed.",
+    "communicating": "Opening working pose held as a still.",
+    "unknown": "Activity unknown. Sleeping in seiza with her head bowed."
   }
 }

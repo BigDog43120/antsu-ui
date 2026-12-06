@@ -2,7 +2,6 @@ const $=s=>document.querySelector(s);
 const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const empty='Not reported';
 const S={data:null, theme:localStorage.getItem('antsu-theme')||'night', navOpen:false, motion:localStorage.getItem('antsu-motion')!=='paused', showActors:localStorage.getItem('antsu-actors')!=='hidden', preview:{}, tab:{}, profileData:{}, sprites:{}, refreshError:false, lastSnapshot:'', auth:false, loginRequired:false, busy:false, message:''};
-const MACHINE_IDS=['mac01','mac02','bbm'];
 const DEMO_STATUS=['working','resting','ceased'];
 const SECTION_LABELS={building:'TOWER OVERVIEW',machines:'MACHINE FLOOR',agents:'AGENT DOSSIER',profiles:'MEMORY ARCHIVE',characters:'CHARACTER STUDIO'};
 const STATUS_LABEL={working:'Working',resting:'Resting',ceased:'Ceased',communicating:'Communicating',unknown:'Unknown'};
@@ -20,7 +19,7 @@ const ACTION={
   muv01:{working:'Seated terminal work · anger icon',resting:'Listening and speaking by the window',resting2:'Seated sleep loop · ZZZ',ceased:'Sleeping still · ZZZ',communicating:'No separate animation; neutral still pose.'},
   gibreal04:{working:'Seated at the terminal · shy glance and blink',resting:'Shy peek and blink on the left office floor',resting2:'Seated rest · slow head dip',ceased:'Seated · head lowered',communicating:'No separate animation; neutral still pose.'},
  gibreal05:{working:'Taps the terminal, draws back in surprise, then smiles',resting:'On leader desk · heart icon',ceased:'Lying on floor',communicating:'No separate animation; neutral still pose.'},
-  bbmango01:{working:'Carrying large box · sweat icon',resting:'Office chair · relaxed blinking',ceased:'Burned out · ghost icon',communicating:'No separate animation; neutral still pose.'},
+  bbmango01:{working:'Seated holographic work · confused · 12 sideways frames',resting:'Office chair · relaxed blinking',ceased:'Burned out · ghost icon',communicating:'No separate animation; neutral still pose.'},
   bbmango02:{working:'Checking paper files',resting:'Bored · gazing outside',ceased:'Face-down · glasses fallen',communicating:'No separate animation; neutral still pose.'},
   bbmango03:{working:'Facing holographic screen · drawing with stylus',resting:'Office chair · tablet · heart icon',ceased:'Office chair · eyes closed · purple forehead · ω smile and connected blood trickle',communicating:'No separate animation; neutral still pose.'}
 };
@@ -45,7 +44,7 @@ function storageRows(t){
 const machine=id=>S.data.machines.find(m=>m.id===id);
 const agent=id=>S.data.agents.find(a=>a.id===id);
 const agentsOf=id=>S.data.agents.filter(a=>a.machine===id);
-const demoStatus=a=>{const idx=S.data.agents.filter(x=>x.machine===a.machine).findIndex(x=>x.id===a.id);return DEMO_STATUS[idx%3];};
+const demoStatus=a=>{const m=machine(a.machine);return m.demoStatus||DEMO_STATUS[m.agents.indexOf(a.id)%DEMO_STATUS.length];};
 const baseStatus=pose=>pose.replace(/\d+$/,'');
 const previewPose=a=>a.source==='demo'&&S.preview[a.id]&&S.sprites?.[a.id]?.[S.preview[a.id]]&&baseStatus(S.preview[a.id])!==S.preview[a.id]?S.preview[a.id]:null;
 const agentStatus=a=>a.source!=='demo'?a.status:baseStatus(S.preview[a.id]||demoStatus(a));
@@ -131,7 +130,10 @@ function spriteDuration(sprite){
 }
 function atlasFigure(a,st,sprite){
  const at=sprite.atlas;
- if(!at||!Array.isArray(at.frames)||![1,4,8,10,12].includes(at.frames.length))return '';
+ if(!at||!Array.isArray(at.frames))return '';
+ const frameCount=at.frames.length;
+ const timed=sprite.frameDurationsMs?.length===frameCount;
+ if(![1,4,8,10,12].includes(frameCount)&&!(timed&&frameCount===16))return '';
  const numbers=[at.width,at.height,at.canvasWidth,at.canvasHeight];
  if(numbers.some(n=>!Number.isFinite(n)||n<=0||n>8192))return '';
  const valid=at.frames.every(f=>[f.x,f.y,f.width,f.height,f.offsetX??0,f.offsetY??0].every(Number.isFinite)&&f.x>=0&&f.y>=0&&f.width>0&&f.height>0&&f.x+f.width<=at.width&&f.y+f.height<=at.height);
@@ -156,9 +158,9 @@ function sidebar(){
     <a class="brand" href="#/building"><div class="brand-glyph">A<span>▟</span></div><div><b>ANTSU</b><small>MULTI-AGENT OPERATIONS</small></div></a>
     <div class="side-label">WORKSPACE</div>
     <a class="side-item ${cur.kind==='building'?'active':''}" href="#/building"><span class="ico">▦</span>Headquarters <span class="side-key">01</span></a>
-    <div class="side-label extra">MACHINES <span>03</span></div>
+    <div class="side-label extra">MACHINES <span>${String(S.data.machines.length).padStart(2,'0')}</span></div>
     ${S.data.machines.map(m=>`<a class="side-item ${cur.kind==='machines'&&cur.id===m.id?'active':''}" href="#/machines/${m.id}"><span class="ico">${m.id==='bbm'?'▥':'▣'}</span>${escapeHTML(m.name)} <span class="tiny-floor">F${String(m.floor).padStart(2,'0')}</span></a>`).join('')}
-    <div class="side-label extra">AGENTS <span>09</span></div>
+    <div class="side-label extra">AGENTS <span>${String(S.data.agents.length).padStart(2,'0')}</span></div>
     <label class="agent-search"><span>⌕</span><input id="agent-search" type="search" placeholder="Find an agent…" aria-label="Find an agent"></label><div class="agent-nav">${S.data.agents.map(a=>`<a class="side-item small ${cur.kind==='agents'&&cur.id===a.id?'active':''}" href="#/agents/${a.id}">${avatar(a)}<span>${escapeHTML(a.name)}</span>${a.isMain?'<span class="main-dot">●</span>':''}</a>`).join('')}</div>
     <div class="side-bottom"><div class="side-label">PIXEL WORLD / SKY</div><div class="theme-buttons"><button class="${S.theme==='day'?'chosen':''}" data-theme="day" aria-pressed="${S.theme==='day'}">☀ DAY</button><button class="${S.theme==='night'?'chosen':''}" data-theme="night" aria-pressed="${S.theme==='night'}">☾ NIGHT</button></div><small class="side-foot">ANTSU-UI01 <span>A/0</span></small></div>
   </aside>`;
@@ -166,13 +168,13 @@ function sidebar(){
 function header(){
   const r=route();const name=r.kind==='building'?'Building / all floors':r.kind==='machines'?`${machine(r.id)?.name||'Unknown'} / room`:r.kind==='agents'?`${agent(r.id)?.name||'Unknown'} / profile`:r.kind==='characters'?`${agent(r.id)?.name||'Unknown'} / animations`:`${agent(r.id)?.name||'Unknown'} / memory`;
   const accessControl=typeof openPrivateAccess==='function'?`<button class="motion-toggle" id="private-access-button" type="button">${viewerKey?'Lock private view':'Private view'}</button>`:S.loginRequired?'<button class="logout" id="logout" title="Sign out">↪</button>':'';
-  const connectionLabel=S.data.demo&&typeof openPrivateAccess==='function'?'PREVIEW':`${S.data.liveMachines} / 3 CONNECTED`;
+  const connectionLabel=S.data.demo&&typeof openPrivateAccess==='function'?'PREVIEW':`${S.data.liveMachines} / ${S.data.machines.length} CONNECTED`;
   return `<header class="topbar"><button class="mobile-menu" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="${S.navOpen}">☰</button><div class="breadcrumbs">${toplink('ANTSU','/building')}<span>/</span>${escapeHTML(SECTION_LABELS[r.kind]||'UNKNOWN')}<span>/</span><b>${escapeHTML(name)}</b></div><div class="top-actions"><span class="live-chip"><i class="live-dot"></i>${connectionLabel}</span><span class="top-date" id="clock">--:--:-- JST</span>${accessControl}</div></header>`;
 }
 function statbar(){return `<div class="statbar">
   <div><span>NETWORK</span><b>${S.data.liveMachines?`${S.data.liveMachines} CONNECTED`:(S.data.demo?'PUBLIC PREVIEW':'AWAITING REPORTS / OFFLINE')}</b></div>
-  <div><span>MACHINES</span><b>03 <small>REGISTERED</small></b></div>
-  <div><span>AGENTS</span><b>09 <small>REGISTERED</small></b></div>
+  <div><span>MACHINES</span><b>${String(S.data.machines.length).padStart(2,'0')} <small>REGISTERED</small></b></div>
+  <div><span>AGENTS</span><b>${String(S.data.agents.length).padStart(2,'0')} <small>REGISTERED</small></b></div>
   <div><span>SKY SIMULATION</span><b>${S.theme.toUpperCase()} MODE</b></div>
 </div>`;}
 function machineFacts(m){const t=m.telemetry||{};return `<div class="fact-rows">
@@ -180,7 +182,7 @@ function machineFacts(m){const t=m.telemetry||{};return `<div class="fact-rows">
   </div>`;}
 // Artwork landmarks are normalized coordinates shared by both day/night images.
 // The painted facade is illustrative; roster floor numbers remain authoritative.
-const BUILDING_LANDMARKS={mac01:{x:43.6,y:42.1},mac02:{x:57.2,y:26.3},bbm:{x:57.2,y:77.1}};
+const BUILDING_LANDMARKS={mac01:{x:43.6,y:42.1},mac02:{x:57.2,y:26.3},mac03:{x:65.5,y:36.2},bbm:{x:57.2,y:77.1}};
 function tower(){
  return `<section class="world pixel-world ${S.theme} ${S.motion?'':'motion-paused'}" data-total-floors="${S.data.building.floors}" aria-label="ANTSU 51-floor headquarters, ${S.theme} pixel-art city">
   <img class="building-pixel-art" src="${assetURL(`/assets/scenes/building-pixel-${S.theme}-v1.png`)}" alt="ANTSU headquarters in a detailed pixel-art city, ${S.theme==='night'?'glowing windows, two moons and a planetary halo':'sunlit rooftops and distant spacecraft'}" width="1448" height="1086" fetchpriority="high">
@@ -192,9 +194,9 @@ function tower(){
 function buildingPage(){
   return `<div class="page page-building"><div class="page-eyebrow"><span class="eyebrow-dot"></span> OPERATIONS / OVERVIEW</div><div class="page-title-row"><div><h1>Your agents. <span>One world.</span></h1><p>Welcome to ANTSU. A little city for everything your agents do.</p></div><div class="world-switch"><button data-theme="day" class="${S.theme==='day'?'chosen':''}" aria-pressed="${S.theme==='day'}">☀ Day</button><button data-theme="night" class="${S.theme==='night'?'chosen':''}" aria-pressed="${S.theme==='night'}">☾ Night</button></div></div>
   ${statbar()}<div class="building-layout"><div class="tower-panel"><div class="panel-title"><span>THE NEIGHBORHOOD</span><button class="motion-toggle" id="motion-toggle" aria-pressed="${S.motion}" aria-label="Ambient animation">${S.motion?'Ⅱ Pause motion':'▷ Play motion'}</button></div>${tower()}</div>
-  <div class="tower-aside"><div class="panel-title"><span>FLOOR DIRECTORY</span><span class="muted">03 ROOMS</span></div>
+  <div class="tower-aside"><div class="panel-title"><span>FLOOR DIRECTORY</span><span class="muted">${String(S.data.machines.length).padStart(2,'0')} ROOMS</span></div>
     ${S.data.machines.map(m=>`<a href="#/machines/${m.id}" class="floor-card ${m.id}"><div class="floor-meta"><span>FLOOR ${String(m.floor).padStart(2,'0')} / ${escapeHTML(m.wing)}</span><span class="conn ${m.connection}">${m.connection==='online'?'● LIVE':m.connection==='offline'?'◌ NO RECENT REPORT':'◇ PREVIEW'}</span></div><h3>${escapeHTML(m.name)} <span>↗</span></h3><p>${escapeHTML(m.label)}</p><div class="mini-agents">${agentsOf(m.id).map(a=>`${avatar(a,'mini-avatar')}`).join('')}<small>${m.agents.length} AGENTS</small></div></a>`).join('')}
-    <div class="info-box"><strong>A WORLD READY TO CONNECT</strong><p>Explore all three rooms now. Connect a collector on each Mac when you’re ready to bring the building to life.</p><a href="#/machines/mac01">ENTER MAC01 ↗</a></div>
+    <div class="info-box"><strong>A WORLD READY TO CONNECT</strong><p>Explore the rooms now. Connect a collector on each Mac when you’re ready to bring the building to life.</p><a href="#/machines/mac01">ENTER MAC01 ↗</a></div>
   </div></div></div>`;
 }
 function actorFigure(a,st){
@@ -321,8 +323,32 @@ function gibrealStandingPlacement(a,st,random){
  roomPositions.set(a.id,result);
  return result;
 }
+// Room coordinates, source contact point, and scale follow the 1536 × 1024 office artwork.
+const MAC03_PLACEMENTS={
+ gibreal06:{
+  working:[800,617,219,381,.72,'seated','mac03-terminal-chair'],
+  resting:[1314,535,240,340,.70,'seated','mac03-tea-table-center'],
+  ceased:[520,841,213,418,.92,'standing','mac03-front-left-floor']
+ },
+ gibreal07:{
+  working:[999,842,200,384,.98,'standing','mac03-front-right-floor'],
+  resting:[1213,604,236,340,.70,'seated','mac03-tea-table-left'],
+  ceased:[999,842,240,268,.98,'ground','mac03-front-right-floor']
+ },
+ gibreal08:{
+  working:[1398,551,220,464,.85,'standing','mac03-bookshelf'],
+  resting:[1473,596,287,339,.7074,'seated','mac03-tea-table-right'],
+  ceased:[1473,596,650,1146,.196,'seated','mac03-tea-table-right']
+ }
+};
 function roomPlacement(m,a,index,st,random=Math.random){
  st=poseState(st,a);
+ if(m.id==='mac03'){
+  const pose=MAC03_PLACEMENTS[a.id][st]||MAC03_PLACEMENTS[a.id].working;
+  const [x,y,anchorX,anchorY,scale,mode,area]=pose;
+  const width=S.sprites[a.id][st]?.atlas.canvasWidth||S.sprites[a.id].working.atlas.canvasWidth;
+  return {...presetPlacement([x,y],[anchorX,anchorY],mode,area),width:width*scale/15.36};
+ }
  if(a.id==='bbmango02'&&m.room==='mango'){
   if(st==='working')return bbmango02Chair();
   if(st==='resting')return {x:60.5,y:46,width:18,mode:'standing',area:'mango-window-aisle'};
@@ -371,12 +397,12 @@ function roomPlacement(m,a,index,st,random=Math.random){
   return {...GIBREAL03_NEUTRAL};
  }
  if(!['bbmango01','bbmango03'].includes(a.id)||m.room!=='mango')return {...ROOM_SLOTS[m.room][index],mode:'fixed'};
- const seated=st==='resting'||st==='ceased';
+ const seated=st==='resting'||st==='ceased'||(a.id==='bbmango01'&&st==='working');
  const previous=roomPositions.get(a.id);
  const archivist=agent('bbmango02');
  const archiveState=poseState(agentStatus(archivist),archivist);
  const blocked=previous?.mode==='standing'&&((a.id==='bbmango03'&&archiveState==='resting'&&previous.area==='right-aisle')||(a.id==='bbmango01'&&archiveState==='ceased'&&previous.area==='front-floor'&&previous.x>41));
- if(previous?.state===st&&!blocked)return previous;
+ if(previous?.state===st&&!blocked&&(!seated||previous.mode==='seated'))return previous;
  let position;
  if(seated)position=mangoChair(a.id,st);
  else{
@@ -399,17 +425,25 @@ const ROOM_EFFECTS={
  office:'<i class="terminal-light terminal-left"></i><i class="terminal-light terminal-right"></i><i class="window-dust dust-a"></i><i class="window-dust dust-b"></i><i class="window-dust dust-c"></i>',
  mango:'<i class="window-dust dust-a"></i><i class="window-dust dust-b"></i><i class="window-dust dust-c"></i><i class="mango-terminal"></i>'
 };
+function japaneseTableForeground(m){
+ return `<svg class="room-japanese-table-foreground" viewBox="0 0 1536 1024" aria-hidden="true">
+  <defs><clipPath id="mac03-table-clip"><path d="M1206 519H1274L1279 509L1284 494L1296 487L1317 486L1329 492L1337 508L1338 519H1373L1431 575V592H1422V626H1260V579L1206 530Z"/></clipPath></defs>
+  <image href="${roomArtwork(m)}" width="1536" height="1024" clip-path="url(#mac03-table-clip)"/>
+ </svg>`;
+}
+const roomArtwork=m=>assetURL(`/assets/scenes/room-${m.room}-pixel-${m.id==='mac03'?'v2':'v1'}.png`);
 function roomScene(m,animations){
  const leaderPose=animations.get('muv01');
- return `<div class="room-scene pixel-room room-${m.room} ${S.motion?'':'motion-paused'} ${S.showActors?'':'actors-hidden'}"><img class="room-art" src="${assetURL(`/assets/scenes/room-${m.room}-pixel-v1.png`)}" alt="${escapeHTML(m.label)}: ${m.room==='server'?'blue circuit lighting, server racks and three consoles':m.room==='office'?'warm white office, three desks, cabinets and panoramic window':'mango walls, wooden floor, five desks and plants'}" width="1536" height="1024">
- <div class="room-ambience" aria-hidden="true">${ROOM_EFFECTS[m.room]}</div>
+ return `<div class="room-scene pixel-room room-${m.room} ${S.motion?'':'motion-paused'} ${S.showActors?'':'actors-hidden'}"><img class="room-art" src="${roomArtwork(m)}" alt="${escapeHTML(m.label)}: ${m.room==='server'?'blue circuit lighting, server racks and three consoles':m.room==='office'?'warm white office, three desks, cabinets and panoramic window':m.id==='mac03'?'tatami, two desks, a low tea table and a garden view':'mango walls, wooden floor, five desks and plants'}" width="1536" height="1024">
+ <div class="room-ambience" aria-hidden="true">${ROOM_EFFECTS[m.room]||''}</div>
  ${m.id==='mac01'&&agentStatus(agent('gibreal03'))==='working'?`<svg class="room-neural-link" viewBox="0 0 1536 1024" aria-hidden="true">${gibreal03Connection()}</svg>`:''}
  ${agentsOf(m.id).map((a,i)=>{
   const st=agentStatus(a),selected=animations.get(a.id),pose=poseState(selected,a),slot=roomPlacement(m,a,i,pose),placed=slot.mode!=='fixed';
   const sprite=S.sprites?.[a.id]?.[pose],atlas=sprite?.atlas;
   const preset=slot.anchor&&atlas;
-  const sizing=preset?`--preset-canvas-width:${pose==='communicating'?360:atlas.canvasWidth}px;--sprite-anchor-x:${slot.anchor[0]/atlas.canvasWidth*100}%;--sprite-anchor-y:${slot.anchor[1]/atlas.canvasHeight*100}%;`:placed&&slot.width?`--actor-width:${slot.width}cqw;`:'';
+  const sizing=preset?`--preset-canvas-width:${pose==='communicating'?360:atlas.canvasWidth}px;--sprite-anchor-x:${slot.anchor[0]/atlas.canvasWidth*100}%;--sprite-anchor-y:${slot.anchor[1]/atlas.canvasHeight*100}%;${slot.width?`--preset-width:${slot.width}cqw;`:''}`:placed&&slot.width?`--actor-width:${slot.width}cqw;`:'';
   const caption=`<b>${escapeHTML(a.name)}</b><small>${STATUS_LABEL[st].toUpperCase()} · ${a.source==='live'?'LIVE':a.source==='stale'?'NO RECENT REPORT':'PREVIEW'}</small>`;return `<a href="#/agents/${a.id}" class="scene-agent scene-agent-${i+1} scene-${baseStatus(pose)} ${S.sprites?.[a.id]?.[pose]?'custom-agent':'prototype-agent'} ${placed?`placed-agent ${slot.mode}-agent`:''}${preset?' preset-avatar':''}" style="--agent-x:${slot.x}%;--agent-y:${slot.y}%;${sizing}" data-animation="${pose}" data-placement="${slot.area||'fixed'}" aria-label="Open ${escapeHTML(a.name)} dossier">${S.sprites?.[a.id]?.[pose]?'':`<div class="agent-signal">${symbols[st]}</div>`}${actorFigure(a,selected)}${placed?`<span class="agent-caption">${caption}</span>`:caption}</a>`;}).join('')}
+ ${m.id==='mac03'&&(animations.get('gibreal06')==='resting'||animations.get('gibreal08')==='working')?japaneseTableForeground(m):''}
  ${leaderPose&&['working','resting2','ceased'].includes(poseState(leaderPose,agent('muv01')))?`<svg class="room-leader-foreground" viewBox="0 0 1536 1024" aria-hidden="true">${muv01DeskForeground('room')}</svg>`:''}
  <div class="scene-overlay">F${String(m.floor).padStart(2,'0')} / ${escapeHTML(m.name.toUpperCase())}<span>${agentsOf(m.id).length} AGENT AVATARS</span></div></div>`;
 }
@@ -425,7 +459,7 @@ function roomPreviewButtons(a){
 function roomPage(m,animations){
  const a=agentsOf(m.id);
  return `<div class="page room-page"><div class="page-eyebrow">02 / FLOOR ${String(m.floor).padStart(2,'0')} / ${escapeHTML(m.name.toUpperCase())}</div><div class="page-title-row"><div><h1>${escapeHTML(m.name)} <span>· ${escapeHTML(m.label)}</span></h1><p>A pixel-art workspace for ${a.length} agents. Select an agent to open their dossier.</p></div><span class="pill-outline">${m.connection==='online'?'● NODE CONNECTED':m.connection==='offline'?'◌ NO RECENT REPORT':'◇ PREVIEW ENVIRONMENT'}</span></div>
- <div class="room-grid"><div class="room-main"><div class="panel-title"><span>◈ ${escapeHTML(m.name.toUpperCase())} / PIXEL ROOM</span><div class="scene-tools"><button class="motion-toggle" id="actors-toggle" aria-pressed="${S.showActors}" aria-label="Character avatars">${S.showActors?'Hide avatars':'Show avatars'}</button><button class="motion-toggle" id="motion-toggle" aria-pressed="${S.motion}" aria-label="Ambient animation">${S.motion?'Ⅱ Pause motion':'▷ Play motion'}</button></div></div>${roomScene(m,animations)}<div class="room-caption">Original room art · Ambient effects are decorative · All nine agent avatars have custom sprites and portraits.</div></div>
+ <div class="room-grid"><div class="room-main"><div class="panel-title"><span>◈ ${escapeHTML(m.name.toUpperCase())} / PIXEL ROOM</span><div class="scene-tools"><button class="motion-toggle" id="actors-toggle" aria-pressed="${S.showActors}" aria-label="Character avatars">${S.showActors?'Hide avatars':'Show avatars'}</button><button class="motion-toggle" id="motion-toggle" aria-pressed="${S.motion}" aria-label="Ambient animation">${S.motion?'Ⅱ Pause motion':'▷ Play motion'}</button></div></div>${roomScene(m,animations)}<div class="room-caption">Original room art · Ambient effects are decorative · Agent avatars use custom sprites and portraits.</div></div>
  <div class="machine-side"><div class="panel-title"><span>▣ MACHINE STATUS</span><span class="conn ${m.connection}">${m.connection.toUpperCase()}</span></div><div class="machine-details">${machineFacts(m)}${storageRows(m.telemetry||{})}<div class="machine-metrics"><div><span>HOST</span><b>${fmt(m.telemetry.hostname)}</b></div><div><span>RAM LOAD</span><b>${m.telemetry.memoryUsedPercent===undefined?'—':`${fmt(m.telemetry.memoryUsedPercent)}%`}</b></div><div><span>LAST CONTACT</span><b>${m.lastSeen?new Date(m.lastSeen).toLocaleTimeString('en-GB',{timeZone:'Asia/Tokyo'})+' JST':'NEVER'}</b></div></div></div></div></div>
  <div class="section-heading"><div><h2>Room personnel</h2><p>Choose a status to preview its animations.</p></div></div>
  <div class="personnel-grid">${a.map(x=>`<div class="personnel-card"><div class="personnel-heading"><a href="#/agents/${x.id}">${avatar(x,'p-avatar')}<span><b>${escapeHTML(x.name)}</b><small>${escapeHTML(x.position)}</small></span></a>${statusTag(x)}</div><p>${escapeHTML(agentStatus(x)==='unknown'&&x.source!=='demo'?'Current activity is unknown.':ACTION[x.id]?.[animations.get(x.id)]||'No scene mapping')}</p>${S.sprites?.[x.id]?.icon?`<a class="sprite-studio-link" href="#/characters/${x.id}">View animation study ↗</a>`:''}<div class="state-controls" role="group" aria-label="Preview ${escapeHTML(x.name)} state">${roomPreviewButtons(x)}</div></div>`).join('')}</div></div>`;
@@ -473,7 +507,7 @@ function profilePage(a){
 }
 function characterStage(a,st){
  if(S.sprites[a.id].design==='chibi02-v01'){
-  const {canvasWidth}=S.sprites[a.id][st].atlas;
+  const sprite=S.sprites[a.id][st],canvasWidth=sprite.studioWidth||sprite.atlas.canvasWidth;
   return `<div class="animation-stage preset-avatar" style="--preset-canvas-width:${canvasWidth}px">${actorFigure(a,st)}</div>`;
  }
  if(a.id==='bbmango02'){
@@ -482,7 +516,8 @@ function characterStage(a,st){
   const view=st==='working'?'565 140 430 420':st==='resting'?'730 135 470 420':st==='ceased'?'590 550 600 470':'540 160 470 420';
   return `<div class="animation-stage seat-preview"><svg class="seat-preview-scene" viewBox="${view}" role="img" aria-label="BBMango02 ${st} in the Mango office"><image href="${assetURL('/assets/scenes/room-mango-pixel-v1.png')}" width="1536" height="1024"/><g transform="translate(${x} ${y}) scale(${scale})">${actorFigure(a,st)}</g></svg></div>`;
  }
- const view=a.id==='bbmango03'&&st!=='working'?'980 140 410 420':null;
+ const mangoWork=a.id==='bbmango01'&&st==='working';
+ const view=mangoWork?'160 140 410 420':a.id==='bbmango03'&&st!=='working'?'980 140 410 420':null;
  if(!view)return `<div class="animation-stage">${actorFigure(a,st)}</div>`;
  const m=machine(a.machine),slot=roomPlacement(m,a,m.agents.indexOf(a.id),st),at=S.sprites[a.id][st].atlas;
  const width=1536*slot.width/100,scale=width/at.canvasWidth;
@@ -512,7 +547,7 @@ function render(){
  else if(r.kind==='profiles')content=agent(r.id)?profilePage(agent(r.id)):notFound();
  else content=notFound();
  const focused=document.activeElement;const focusKey=focused?.dataset;
- $('#app').innerHTML=`<a class="skip-link" href="#main-content">Skip to content</a><div class="app-shell">${sidebar()}<div class="main-shell">${header()}<main id="main-content"><div class="hosted-preview-banner" role="status">${S.data.demo?'PUBLIC VIEW · OPEN PRIVATE VIEW FOR LIVE STATUS':'CLOUD STATUS · THREE INDEPENDENT MACS'}</div>${S.refreshError?'<div class="connection-warning" role="status">Live status is unavailable. You can still browse the tower.</div>':''}${content}</main><footer>ANTSU CONTROL INTERFACE <span>3 MACHINES / 9 AGENTS / 1 WORLD</span><span>A/0</span></footer></div></div>`;
+ $('#app').innerHTML=`<a class="skip-link" href="#main-content">Skip to content</a><div class="app-shell">${sidebar()}<div class="main-shell">${header()}<main id="main-content"><div class="hosted-preview-banner" role="status">${S.data.demo?'PUBLIC VIEW · OPEN PRIVATE VIEW FOR LIVE STATUS':'CLOUD STATUS · THREE INDEPENDENT MACS'}</div>${S.refreshError?'<div class="connection-warning" role="status">Live status is unavailable. You can still browse the tower.</div>':''}${content}</main><footer>ANTSU CONTROL INTERFACE <span>${S.data.machines.length} MACHINES / ${S.data.agents.length} AGENTS / 1 WORLD</span><span>A/0</span></footer></div></div>`;
  watchNeuralWire();
  $('#menu-toggle')?.addEventListener('click',()=>{S.navOpen=!S.navOpen;render()});
  document.querySelectorAll('[data-theme]').forEach(el=>el.addEventListener('click',()=>themeStorage(el.dataset.theme)));
@@ -610,7 +645,12 @@ function requestState(key){
 function updateState(next){
  const snapshot=JSON.stringify({...next,serverTime:undefined});
  const changed=snapshot!==S.lastSnapshot||S.refreshError;
- S.data=next;S.lastSnapshot=snapshot;S.refreshError=false;
+ // An office can be browsable before a collector is registered with the status service.
+ S.data={...next,
+  machines:publicState.machines.map(m=>next.machines.find(live=>live.id===m.id)||m),
+  agents:publicState.agents.map(a=>next.agents.find(live=>live.id===a.id)||a)
+ };
+ S.lastSnapshot=snapshot;S.refreshError=false;
  if(changed)render();
 }
 async function loadState(){
@@ -628,13 +668,16 @@ async function loadState(){
  }catch{
   if(key!==viewerKey||S.refreshError)return;
   S.refreshError=true;
-  S.data={...S.data,liveMachines:0,machines:S.data.machines.map(m=>({...m,connection:'offline'})),agents:S.data.agents.map(a=>({...a,status:'unknown',source:'stale'}))};
+  S.data={...S.data,liveMachines:0,
+   machines:S.data.machines.map(m=>m.connection==='demo'?m:{...m,connection:'offline'}),
+   agents:S.data.agents.map(a=>a.source==='demo'?a:{...a,status:'unknown',source:'stale'})
+  };
   render();
  }finally{S.busy=false;}
 }
 async function init(){
  // The public roster is bundled with the UI so visitors can enter even if the API is unreachable.
- const responses=await Promise.all(['./demo-state.json','./sprite-manifest.json?v=chibi02-v01-r6','./action-manifest.json?v=chibi02-v01-r6'].map(url=>fetch(url)));
+ const responses=await Promise.all(['./demo-state.json?v=chibi02-v01-r7','./sprite-manifest.json?v=chibi02-v01-r7','./action-manifest.json?v=chibi02-v01-r7'].map(url=>fetch(url)));
  if(responses.some(r=>!r.ok))throw Error('UI assets could not be loaded.');
  const [roster,sprites,actions]=await Promise.all(responses.map(r=>r.json()));
  publicState=roster;

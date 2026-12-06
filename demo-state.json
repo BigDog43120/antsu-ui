@@ -38,6 +38,23 @@
       "lastSeen": null
     },
     {
+      "id": "mac03",
+      "name": "Mac03",
+      "floor": 42,
+      "wing": "RIGHT",
+      "room": "japanese-cyber-office",
+      "label": "Japanese Cyber Office",
+      "demoStatus": "resting",
+      "agents": [
+        "gibreal06",
+        "gibreal07",
+        "gibreal08"
+      ],
+      "telemetry": {},
+      "connection": "demo",
+      "lastSeen": null
+    },
+    {
       "id": "bbm",
       "name": "BBM",
       "floor": 4,
@@ -111,6 +128,36 @@
       "machine": "mac02",
       "isMain": false,
       "position": "Support desk",
+      "duty": "To be configured",
+      "status": "unknown",
+      "source": "demo"
+    },
+    {
+      "id": "gibreal06",
+      "name": "GibReaL06",
+      "machine": "mac03",
+      "isMain": false,
+      "position": "Terminal desk",
+      "duty": "To be configured",
+      "status": "unknown",
+      "source": "demo"
+    },
+    {
+      "id": "gibreal07",
+      "name": "GibReaL07",
+      "machine": "mac03",
+      "isMain": false,
+      "position": "Office floor",
+      "duty": "To be configured",
+      "status": "unknown",
+      "source": "demo"
+    },
+    {
+      "id": "gibreal08",
+      "name": "GibReaL08",
+      "machine": "mac03",
+      "isMain": false,
+      "position": "Bookshelf",
       "duty": "To be configured",
       "status": "unknown",
       "source": "demo"

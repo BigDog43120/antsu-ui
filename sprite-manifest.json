@@ -3426,5 +3426,1031 @@
         ]
       }
     }
+  },
+  "gibreal06": {
+    "design": "chibi02-v01",
+    "label": "GibReaL06",
+    "description": "Mechanical terminal operator with a pink bun and violet suit.",
+    "icon": "/assets/sprites/g06-chibi02-icon.png",
+    "working": {
+      "src": "/assets/sprites/g06-chibi02-work01-atlas.png",
+      "fps": 7.18562874251497,
+      "flipX": false,
+      "atlas": {
+        "width": 1920,
+        "height": 1200,
+        "canvasWidth": 480,
+        "canvasHeight": 400,
+        "frames": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 480,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 480,
+            "y": 0,
+            "width": 480,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 960,
+            "y": 0,
+            "width": 480,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1440,
+            "y": 0,
+            "width": 480,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 400,
+            "width": 480,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 480,
+            "y": 400,
+            "width": 480,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 960,
+            "y": 400,
+            "width": 480,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1440,
+            "y": 400,
+            "width": 480,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 800,
+            "width": 480,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 480,
+            "y": 800,
+            "width": 480,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 960,
+            "y": 800,
+            "width": 480,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1440,
+            "y": 800,
+            "width": 480,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      },
+      "frameDurationsMs": [
+        139.0,
+        139.0,
+        140.0,
+        139.0,
+        139.0,
+        139.0,
+        139.0,
+        139.0,
+        139.0,
+        140.0,
+        139.0,
+        139.0
+      ]
+    },
+    "resting": {
+      "src": "/assets/sprites/g06-chibi02-rest01-atlas.png",
+      "fps": 7.18562874251497,
+      "flipX": false,
+      "atlas": {
+        "width": 1920,
+        "height": 1080,
+        "canvasWidth": 480,
+        "canvasHeight": 360,
+        "frames": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 480,
+            "y": 0,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 960,
+            "y": 0,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1440,
+            "y": 0,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 360,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 480,
+            "y": 360,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 960,
+            "y": 360,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1440,
+            "y": 360,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 720,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 480,
+            "y": 720,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 960,
+            "y": 720,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1440,
+            "y": 720,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      },
+      "frameDurationsMs": [
+        139.0,
+        139.0,
+        140.0,
+        139.0,
+        139.0,
+        139.0,
+        139.0,
+        139.0,
+        139.0,
+        140.0,
+        139.0,
+        139.0
+      ]
+    },
+    "ceased": {
+      "src": "/assets/sprites/g06-chibi02-cease01-atlas.png",
+      "fps": 7.18562874251497,
+      "flipX": false,
+      "atlas": {
+        "width": 1760,
+        "height": 1320,
+        "canvasWidth": 440,
+        "canvasHeight": 440,
+        "frames": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 440,
+            "y": 0,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 880,
+            "y": 0,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1320,
+            "y": 0,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 440,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 440,
+            "y": 440,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 880,
+            "y": 440,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1320,
+            "y": 440,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 880,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 440,
+            "y": 880,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 880,
+            "y": 880,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1320,
+            "y": 880,
+            "width": 440,
+            "height": 440,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      },
+      "frameDurationsMs": [
+        139.0,
+        139.0,
+        140.0,
+        139.0,
+        139.0,
+        139.0,
+        139.0,
+        139.0,
+        139.0,
+        140.0,
+        139.0,
+        139.0
+      ]
+    },
+    "communicating": {
+      "src": "/assets/sprites/g06-chibi02-work01-atlas.png",
+      "fps": 1,
+      "flipX": false,
+      "atlas": {
+        "width": 1920,
+        "height": 1200,
+        "canvasWidth": 480,
+        "canvasHeight": 400,
+        "frames": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 480,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      },
+      "still": true
+    }
+  },
+  "gibreal07": {
+    "design": "chibi02-v01",
+    "label": "GibReaL07",
+    "description": "Rose waves, a side braid, cyan earpiece and warm cream knitwear.",
+    "icon": "/assets/sprites/g07-chibi02-icon.png",
+    "working": {
+      "src": "/assets/sprites/g07-chibi02-work01-atlas.png",
+      "fps": 7.18562874251497,
+      "flipX": false,
+      "atlas": {
+        "width": 1600,
+        "height": 1200,
+        "canvasWidth": 400,
+        "canvasHeight": 400,
+        "frames": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 400,
+            "y": 0,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 800,
+            "y": 0,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1200,
+            "y": 0,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 400,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 800,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1200,
+            "y": 400,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 400,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 800,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1200,
+            "y": 800,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      },
+      "frameDurationsMs": [
+        139.0,
+        139.0,
+        140.0,
+        139.0,
+        139.0,
+        139.0,
+        139.0,
+        139.0,
+        139.0,
+        140.0,
+        139.0,
+        139.0
+      ]
+    },
+    "resting": {
+      "src": "/assets/sprites/g07-chibi02-rest01-atlas.png",
+      "fps": 7.18562874251497,
+      "flipX": false,
+      "atlas": {
+        "width": 1920,
+        "height": 1080,
+        "canvasWidth": 480,
+        "canvasHeight": 360,
+        "frames": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 480,
+            "y": 0,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 960,
+            "y": 0,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1440,
+            "y": 0,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 360,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 480,
+            "y": 360,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 960,
+            "y": 360,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1440,
+            "y": 360,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 720,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 480,
+            "y": 720,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 960,
+            "y": 720,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1440,
+            "y": 720,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      },
+      "frameDurationsMs": [
+        139.0,
+        139.0,
+        140.0,
+        139.0,
+        139.0,
+        139.0,
+        139.0,
+        139.0,
+        139.0,
+        140.0,
+        139.0,
+        139.0
+      ]
+    },
+    "ceased": {
+      "src": "/assets/sprites/g07-chibi02-cease01.png",
+      "fps": 1,
+      "flipX": false,
+      "atlas": {
+        "width": 480,
+        "height": 360,
+        "canvasWidth": 480,
+        "canvasHeight": 360,
+        "frames": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      },
+      "still": true
+    },
+    "communicating": {
+      "src": "/assets/sprites/g07-chibi02-work01-atlas.png",
+      "fps": 1,
+      "flipX": false,
+      "atlas": {
+        "width": 1600,
+        "height": 1200,
+        "canvasWidth": 400,
+        "canvasHeight": 400,
+        "frames": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 400,
+            "height": 400,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      },
+      "still": true
+    }
+  },
+  "gibreal08": {
+    "design": "chibi02-v01",
+    "label": "GibReaL08",
+    "description": "Rose hair, flower hairpiece and patterned kimono.",
+    "icon": "/assets/sprites/g08-chibi02-icon.png",
+    "working": {
+      "src": "/assets/sprites/g08-chibi02-work01-atlas.png",
+      "fps": 5.0,
+      "flipX": false,
+      "atlas": {
+        "width": 1920,
+        "height": 1920,
+        "canvasWidth": 480,
+        "canvasHeight": 480,
+        "frames": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 480,
+            "height": 480,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 480,
+            "y": 0,
+            "width": 480,
+            "height": 480,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 960,
+            "y": 0,
+            "width": 480,
+            "height": 480,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1440,
+            "y": 0,
+            "width": 480,
+            "height": 480,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 480,
+            "width": 480,
+            "height": 480,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 480,
+            "y": 480,
+            "width": 480,
+            "height": 480,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 960,
+            "y": 480,
+            "width": 480,
+            "height": 480,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1440,
+            "y": 480,
+            "width": 480,
+            "height": 480,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 960,
+            "width": 480,
+            "height": 480,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 480,
+            "y": 960,
+            "width": 480,
+            "height": 480,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 960,
+            "y": 960,
+            "width": 480,
+            "height": 480,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1440,
+            "y": 960,
+            "width": 480,
+            "height": 480,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 1440,
+            "width": 480,
+            "height": 480,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 480,
+            "y": 1440,
+            "width": 480,
+            "height": 480,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 960,
+            "y": 1440,
+            "width": 480,
+            "height": 480,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1440,
+            "y": 1440,
+            "width": 480,
+            "height": 480,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      },
+      "frameDurationsMs": [
+        160.0,
+        135.0,
+        140.0,
+        160.0,
+        160.0,
+        145.0,
+        155.0,
+        170.0,
+        390.0,
+        410.0,
+        185.0,
+        160.0,
+        160.0,
+        180.0,
+        150.0,
+        340.0
+      ]
+    },
+    "resting": {
+      "src": "/assets/sprites/g08-chibi02-rest01-atlas.png",
+      "fps": 7.18562874251497,
+      "flipX": false,
+      "atlas": {
+        "width": 1920,
+        "height": 1080,
+        "canvasWidth": 480,
+        "canvasHeight": 360,
+        "frames": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 480,
+            "y": 0,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 960,
+            "y": 0,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1440,
+            "y": 0,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 360,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 480,
+            "y": 360,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 960,
+            "y": 360,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1440,
+            "y": 360,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 0,
+            "y": 720,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 480,
+            "y": 720,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 960,
+            "y": 720,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          },
+          {
+            "x": 1440,
+            "y": 720,
+            "width": 480,
+            "height": 360,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      },
+      "frameDurationsMs": [
+        139.0,
+        139.0,
+        140.0,
+        139.0,
+        139.0,
+        139.0,
+        139.0,
+        139.0,
+        139.0,
+        140.0,
+        139.0,
+        139.0
+      ]
+    },
+    "ceased": {
+      "src": "/assets/sprites/g08-chibi02-cease01.png",
+      "fps": 1,
+      "flipX": false,
+      "atlas": {
+        "width": 1269,
+        "height": 1240,
+        "canvasWidth": 1269,
+        "canvasHeight": 1240,
+        "frames": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 1269,
+            "height": 1240,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      },
+      "still": true,
+      "studioWidth": 480
+    },
+    "communicating": {
+      "src": "/assets/sprites/g08-chibi02-work01-atlas.png",
+      "fps": 1,
+      "flipX": false,
+      "atlas": {
+        "width": 1920,
+        "height": 1920,
+        "canvasWidth": 480,
+        "canvasHeight": 480,
+        "frames": [
+          {
+            "x": 0,
+            "y": 0,
+            "width": 480,
+            "height": 480,
+            "offsetX": 0,
+            "offsetY": 0
+          }
+        ]
+      },
+      "still": true
+    }
   }
 }
