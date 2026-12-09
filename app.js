@@ -7,11 +7,6 @@ const SECTION_LABELS={building:'TOWER OVERVIEW',machines:'MACHINE FLOOR',agents:
 const STATUS_LABEL={working:'Working',resting:'Resting',ceased:'Ceased',communicating:'Communicating',unknown:'Unknown'};
 const ANIMATION_STATES=['working','resting','ceased'];
 const PREVIEW_STATES=[...ANIMATION_STATES,'unknown'];
-// The art preview retains its original unknown pose. Operational views use the neutral still.
-function poseState(st,agent){
- if(st!=='unknown')return st;
- return agent.source==='demo'?'ceased':'communicating';
-}
 const ACTION={
   gibreal01:{working:'Standing · holographic command screen',resting:'Cola + movie · heart icon',ceased:'Seated · head lowered',communicating:'No separate animation; neutral still pose.'},
   gibreal02:{working:'Pad in hand · adjusting glasses',resting:'Seated · reading a projected page',ceased:'Standing · bowed back · unlit eyes',communicating:'No separate animation; neutral still pose.'},
@@ -23,7 +18,6 @@ const ACTION={
   bbmango02:{working:'Checking paper files',resting:'Bored · gazing outside',ceased:'Face-down · glasses fallen',communicating:'No separate animation; neutral still pose.'},
   bbmango03:{working:'Facing holographic screen · drawing with stylus',resting:'Office chair · tablet · heart icon',ceased:'Office chair · eyes closed · purple forehead · ω smile and connected blood trickle',communicating:'No separate animation; neutral still pose.'}
 };
-for(const states of Object.values(ACTION))states.unknown=`Activity unknown; showing the ceased pose. ${states.ceased}`;
 const symbols={working:'✦',resting:'♡',ceased:'◌',communicating:'⇄',unknown:'·'};
 const actorProps={working:'⌘',resting:'♡',ceased:'·',communicating:'↗',unknown:'?'};
 const themeStorage=v=>{S.theme=v;localStorage.setItem('antsu-theme',v);document.body.dataset.sky=v;render();};
@@ -46,8 +40,14 @@ const agent=id=>S.data.agents.find(a=>a.id===id);
 const agentsOf=id=>S.data.agents.filter(a=>a.machine===id);
 const demoStatus=a=>{const m=machine(a.machine);return m.demoStatus||DEMO_STATUS[m.agents.indexOf(a.id)%DEMO_STATUS.length];};
 const baseStatus=pose=>pose.replace(/\d+$/,'');
-const previewPose=a=>a.source==='demo'&&S.preview[a.id]&&S.sprites?.[a.id]?.[S.preview[a.id]]&&baseStatus(S.preview[a.id])!==S.preview[a.id]?S.preview[a.id]:null;
-const agentStatus=a=>a.source!=='demo'?a.status:baseStatus(S.preview[a.id]||demoStatus(a));
+const canPreview=a=>S.data.demo&&a.source==='demo'&&machine(a.machine)?.connection==='demo';
+const previewPose=a=>canPreview(a)&&S.preview[a.id]&&S.sprites?.[a.id]?.[S.preview[a.id]]&&baseStatus(S.preview[a.id])!==S.preview[a.id]?S.preview[a.id]:null;
+function agentStatus(a){
+ const status=canPreview(a)
+  ?baseStatus(S.preview[a.id]||(S.data.artPreview?demoStatus(a):'unknown'))
+  :!S.refreshError&&machine(a.machine)?.connection==='online'&&a.source==='live'?a.status:'unknown';
+ return Object.hasOwn(STATUS_LABEL,status)?status:'unknown';
+}
 function animationVariants(a,status){
  const alternates=Object.keys(S.sprites?.[a.id]||{}).filter(pose=>pose!==status&&baseStatus(pose)===status);
  return [status,...alternates.sort((a,b)=>Number(a.slice(status.length))-Number(b.slice(status.length)))];
@@ -61,7 +61,13 @@ const animationCycles=new Map();
 let roomAnimationTimer;
 let animationPausedAt=S.motion?null:Date.now();
 function roomAnimation(a,now){
- const status=agentStatus(a),fixed=previewPose(a),variants=animationVariants(a,status);
+ const status=agentStatus(a);
+ if(status==='unknown'){
+  animationCycles.delete(a.id);
+  roomPositions.delete(a.id);
+  return {};
+ }
+ const fixed=previewPose(a),variants=animationVariants(a,status);
  if(fixed||variants.length===1){
   animationCycles.delete(a.id);
   return {pose:fixed||status};
@@ -81,7 +87,7 @@ function roomAnimations(r){
  let next=Infinity;
  for(const a of S.data.agents){
   const animation=roomAnimation(a,now);
-  if(r.kind!=='machines'||a.machine!==r.id)continue;
+  if(r.kind!=='machines'||a.machine!==r.id||!animation.pose)continue;
   animations.set(a.id,animation.pose);
   next=Math.min(next,animation.nextIn??Infinity);
  }
@@ -107,7 +113,8 @@ const normLine=v=>v===undefined||v===null||v===''?'—':fmt(v);
 
 const localAsset=path=>typeof path==='string'&&/^\/assets\/[a-zA-Z0-9_./-]+$/.test(path)&&!path.includes('..');
 const assetURL=path=>path.startsWith('/')?'.'+path:path;
-function avatar(a,classes='nav-avatar'){
+function avatar(a,classes='nav-avatar',artSample=false){
+ if(!artSample&&agentStatus(a)==='unknown')return '';
  const icon=S.sprites?.[a.id]?.icon;
  return `<span class="${classes} avatar-${a.machine} ${localAsset(icon)?'has-portrait':''}">${localAsset(icon)?`<img class="ui-portrait" src="${escapeHTML(assetURL(icon))}" alt="" loading="eager">`:escapeHTML(a.name.slice(-2))}</span>`;
 }
@@ -200,9 +207,8 @@ function buildingPage(){
   </div></div></div>`;
 }
 function actorFigure(a,st){
- const pose=poseState(st,a);
- if(a.source==='demo')st=pose;
- const sprite=S.sprites?.[a.id]?.[pose];
+ if(st==='unknown')return '';
+ const sprite=S.sprites?.[a.id]?.[st];
  const path=typeof sprite==='string'?sprite:sprite?.src;
  const valid=localAsset(path);
  if(valid){
@@ -342,7 +348,6 @@ const MAC03_PLACEMENTS={
  }
 };
 function roomPlacement(m,a,index,st,random=Math.random){
- st=poseState(st,a);
  if(m.id==='mac03'){
   const pose=MAC03_PLACEMENTS[a.id][st]||MAC03_PLACEMENTS[a.id].working;
   const [x,y,anchorX,anchorY,scale,mode,area]=pose;
@@ -400,7 +405,7 @@ function roomPlacement(m,a,index,st,random=Math.random){
  const seated=st==='resting'||st==='ceased'||(a.id==='bbmango01'&&st==='working');
  const previous=roomPositions.get(a.id);
  const archivist=agent('bbmango02');
- const archiveState=poseState(agentStatus(archivist),archivist);
+ const archiveState=agentStatus(archivist);
  const blocked=previous?.mode==='standing'&&((a.id==='bbmango03'&&archiveState==='resting'&&previous.area==='right-aisle')||(a.id==='bbmango01'&&archiveState==='ceased'&&previous.area==='front-floor'&&previous.x>41));
  if(previous?.state===st&&!blocked&&(!seated||previous.mode==='seated'))return previous;
  let position;
@@ -436,21 +441,23 @@ function roomScene(m,animations){
  const leaderPose=animations.get('muv01');
  return `<div class="room-scene pixel-room room-${m.room} ${S.motion?'':'motion-paused'} ${S.showActors?'':'actors-hidden'}"><img class="room-art" src="${roomArtwork(m)}" alt="${escapeHTML(m.label)}: ${m.room==='server'?'blue circuit lighting, server racks and three consoles':m.room==='office'?'warm white office, three desks, cabinets and panoramic window':m.id==='mac03'?'tatami, two desks, a low tea table and a garden view':'mango walls, wooden floor, five desks and plants'}" width="1536" height="1024">
  <div class="room-ambience" aria-hidden="true">${ROOM_EFFECTS[m.room]||''}</div>
- ${m.id==='mac01'&&agentStatus(agent('gibreal03'))==='working'?`<svg class="room-neural-link" viewBox="0 0 1536 1024" aria-hidden="true">${gibreal03Connection()}</svg>`:''}
+ ${m.id==='mac01'&&animations.get('gibreal03')==='working'?`<svg class="room-neural-link" viewBox="0 0 1536 1024" aria-hidden="true">${gibreal03Connection()}</svg>`:''}
  ${agentsOf(m.id).map((a,i)=>{
-  const st=agentStatus(a),selected=animations.get(a.id),pose=poseState(selected,a),slot=roomPlacement(m,a,i,pose),placed=slot.mode!=='fixed';
+  const pose=animations.get(a.id);
+  if(!pose)return '';
+  const st=agentStatus(a),slot=roomPlacement(m,a,i,pose),placed=slot.mode!=='fixed';
   const sprite=S.sprites?.[a.id]?.[pose],atlas=sprite?.atlas;
   const preset=slot.anchor&&atlas;
   const sizing=preset?`--preset-canvas-width:${pose==='communicating'?360:atlas.canvasWidth}px;--sprite-anchor-x:${slot.anchor[0]/atlas.canvasWidth*100}%;--sprite-anchor-y:${slot.anchor[1]/atlas.canvasHeight*100}%;${slot.width?`--preset-width:${slot.width}cqw;`:''}`:placed&&slot.width?`--actor-width:${slot.width}cqw;`:'';
-  const caption=`<b>${escapeHTML(a.name)}</b><small>${STATUS_LABEL[st].toUpperCase()} · ${a.source==='live'?'LIVE':a.source==='stale'?'NO RECENT REPORT':'PREVIEW'}</small>`;return `<a href="#/agents/${a.id}" class="scene-agent scene-agent-${i+1} scene-${baseStatus(pose)} ${S.sprites?.[a.id]?.[pose]?'custom-agent':'prototype-agent'} ${placed?`placed-agent ${slot.mode}-agent`:''}${preset?' preset-avatar':''}" style="--agent-x:${slot.x}%;--agent-y:${slot.y}%;${sizing}" data-animation="${pose}" data-placement="${slot.area||'fixed'}" aria-label="Open ${escapeHTML(a.name)} dossier">${S.sprites?.[a.id]?.[pose]?'':`<div class="agent-signal">${symbols[st]}</div>`}${actorFigure(a,selected)}${placed?`<span class="agent-caption">${caption}</span>`:caption}</a>`;}).join('')}
+  const caption=`<b>${escapeHTML(a.name)}</b><small>${STATUS_LABEL[st].toUpperCase()} · ${a.source==='live'?'LIVE':a.source==='stale'?'NO RECENT REPORT':'PREVIEW'}</small>`;return `<a href="#/agents/${a.id}" class="scene-agent scene-agent-${i+1} scene-${baseStatus(pose)} ${S.sprites?.[a.id]?.[pose]?'custom-agent':'prototype-agent'} ${placed?`placed-agent ${slot.mode}-agent`:''}${preset?' preset-avatar':''}" style="--agent-x:${slot.x}%;--agent-y:${slot.y}%;${sizing}" data-animation="${pose}" data-placement="${slot.area||'fixed'}" aria-label="Open ${escapeHTML(a.name)} dossier">${S.sprites?.[a.id]?.[pose]?'':`<div class="agent-signal">${symbols[st]}</div>`}${actorFigure(a,pose)}${placed?`<span class="agent-caption">${caption}</span>`:caption}</a>`;}).join('')}
  ${m.id==='mac03'&&(animations.get('gibreal06')==='resting'||animations.get('gibreal08')==='working')?japaneseTableForeground(m):''}
- ${leaderPose&&['working','resting2','ceased'].includes(poseState(leaderPose,agent('muv01')))?`<svg class="room-leader-foreground" viewBox="0 0 1536 1024" aria-hidden="true">${muv01DeskForeground('room')}</svg>`:''}
- <div class="scene-overlay">F${String(m.floor).padStart(2,'0')} / ${escapeHTML(m.name.toUpperCase())}<span>${agentsOf(m.id).length} AGENT AVATARS</span></div></div>`;
+ ${leaderPose&&['working','resting2','ceased'].includes(leaderPose)?`<svg class="room-leader-foreground" viewBox="0 0 1536 1024" aria-hidden="true">${muv01DeskForeground('room')}</svg>`:''}
+ <div class="scene-overlay">F${String(m.floor).padStart(2,'0')} / ${escapeHTML(m.name.toUpperCase())}<span>${agentsOf(m.id).length} AGENTS</span></div></div>`;
 }
 function roomPreviewButtons(a){
  const states=PREVIEW_STATES.flatMap(st=>animationVariants(a,st));
  const active=previewPose(a)||agentStatus(a);
- const disabled=a.source!=='demo'?'disabled title="Status controlled by collector"':'';
+ const disabled=!canPreview(a)?'disabled title="Status controlled by collector"':'';
  return states.map(st=>{
   const label=baseStatus(st)===st?st:animationLabel(a,st).toLowerCase();
   return `<button data-preview-id="${a.id}" data-preview-status="${st}" ${disabled} aria-pressed="${active===st}" class="${active===st?'selected':''}">${label}</button>`;
@@ -462,7 +469,7 @@ function roomPage(m,animations){
  <div class="room-grid"><div class="room-main"><div class="panel-title"><span>◈ ${escapeHTML(m.name.toUpperCase())} / PIXEL ROOM</span><div class="scene-tools"><button class="motion-toggle" id="actors-toggle" aria-pressed="${S.showActors}" aria-label="Character avatars">${S.showActors?'Hide avatars':'Show avatars'}</button><button class="motion-toggle" id="motion-toggle" aria-pressed="${S.motion}" aria-label="Ambient animation">${S.motion?'Ⅱ Pause motion':'▷ Play motion'}</button></div></div>${roomScene(m,animations)}<div class="room-caption">Original room art · Ambient effects are decorative · Agent avatars use custom sprites and portraits.</div></div>
  <div class="machine-side"><div class="panel-title"><span>▣ MACHINE STATUS</span><span class="conn ${m.connection}">${m.connection.toUpperCase()}</span></div><div class="machine-details">${machineFacts(m)}${storageRows(m.telemetry||{})}<div class="machine-metrics"><div><span>HOST</span><b>${fmt(m.telemetry.hostname)}</b></div><div><span>RAM LOAD</span><b>${m.telemetry.memoryUsedPercent===undefined?'—':`${fmt(m.telemetry.memoryUsedPercent)}%`}</b></div><div><span>LAST CONTACT</span><b>${m.lastSeen?new Date(m.lastSeen).toLocaleTimeString('en-GB',{timeZone:'Asia/Tokyo'})+' JST':'NEVER'}</b></div></div></div></div></div>
  <div class="section-heading"><div><h2>Room personnel</h2><p>Choose a status to preview its animations.</p></div></div>
- <div class="personnel-grid">${a.map(x=>`<div class="personnel-card"><div class="personnel-heading"><a href="#/agents/${x.id}">${avatar(x,'p-avatar')}<span><b>${escapeHTML(x.name)}</b><small>${escapeHTML(x.position)}</small></span></a>${statusTag(x)}</div><p>${escapeHTML(agentStatus(x)==='unknown'&&x.source!=='demo'?'Current activity is unknown.':ACTION[x.id]?.[animations.get(x.id)]||'No scene mapping')}</p>${S.sprites?.[x.id]?.icon?`<a class="sprite-studio-link" href="#/characters/${x.id}">View animation study ↗</a>`:''}<div class="state-controls" role="group" aria-label="Preview ${escapeHTML(x.name)} state">${roomPreviewButtons(x)}</div></div>`).join('')}</div></div>`;
+ <div class="personnel-grid">${a.map(x=>`<div class="personnel-card"><div class="personnel-heading"><a href="#/agents/${x.id}">${avatar(x,'p-avatar')}<span><b>${escapeHTML(x.name)}</b><small>${escapeHTML(x.position)}</small></span></a>${statusTag(x)}</div><p>${escapeHTML(agentStatus(x)==='unknown'?'Current activity is unknown.':ACTION[x.id]?.[animations.get(x.id)]||'No scene mapping')}</p>${S.sprites?.[x.id]?.icon?`<a class="sprite-studio-link" href="#/characters/${x.id}">View animation study ↗</a>`:''}<div class="state-controls" role="group" aria-label="Preview ${escapeHTML(x.name)} state">${roomPreviewButtons(x)}</div></div>`).join('')}</div></div>`;
 }
 const chips=v=>Array.isArray(v)?v.length?v.map(t=>`<span class="square-chip">${fmt(typeof t==='object'?JSON.stringify(t):t)}</span>`).join(''):'<span class="placeholder">None reported</span>':`<span class="placeholder">Awaiting collector data</span>`;
 function missionItems(value,kind){
@@ -481,7 +488,7 @@ const panel=(title,icon,contents,extra='')=>`<section class="detail-panel"><div 
 function fieldRows(rows){return `<div class="detail-rows">${rows.map(([l,v])=>`<div><span>${escapeHTML(l)}</span><strong>${fmt(v)}</strong></div>`).join('')}</div>`;}
 function agentPage(a){
  const m=machine(a.machine),st=agentStatus(a); const sessions=Array.isArray(a.sessions)?a.sessions:[];
- return `<div class="page agent-page"><div class="page-eyebrow">03 / INDIVIDUAL AGENT RECORD</div><div class="agent-hero"><div><span class="minor-serial">ANTSU / ${escapeHTML(m.name.toUpperCase())} / F${m.floor}</span><h1>${escapeHTML(a.name)}</h1><p>${escapeHTML(a.duty||'Duty not configured')}</p><div class="hero-tags">${statusTag(a)}<span class="square-chip">${escapeHTML(m.name)}</span>${a.isMain?'<span class="square-chip highlight">MAIN AGENT</span>':''}${S.sprites?.[a.id]?.icon?`<a class="square-chip" href="#/characters/${a.id}">ANIMATION STUDIO ↗</a>`:''}</div></div><div class="hero-avatar ${localAsset(S.sprites?.[a.id]?.icon)?'portrait-hero':''}"><span>${S.sprites?.[a.id]?.icon?'AGENT PORTRAIT':'AGENT FIGURE'}</span>${localAsset(S.sprites?.[a.id]?.icon)?avatar(a,'hero-portrait'):actorFigure(a,st)}<small>${S.sprites?.[a.id]?.icon?'PIXEL ART / STUDY 01':'PROTOTYPE / REPLACEABLE'}</small></div></div>
+ return `<div class="page agent-page"><div class="page-eyebrow">03 / INDIVIDUAL AGENT RECORD</div><div class="agent-hero"><div><span class="minor-serial">ANTSU / ${escapeHTML(m.name.toUpperCase())} / F${m.floor}</span><h1>${escapeHTML(a.name)}</h1><p>${escapeHTML(a.duty||'Duty not configured')}</p><div class="hero-tags">${statusTag(a)}<span class="square-chip">${escapeHTML(m.name)}</span>${a.isMain?'<span class="square-chip highlight">MAIN AGENT</span>':''}${S.sprites?.[a.id]?.icon?`<a class="square-chip" href="#/characters/${a.id}">ANIMATION STUDIO ↗</a>`:''}</div></div>${st==='unknown'?'':`<div class="hero-avatar ${localAsset(S.sprites?.[a.id]?.icon)?'portrait-hero':''}"><span>${S.sprites?.[a.id]?.icon?'AGENT PORTRAIT':'AGENT FIGURE'}</span>${localAsset(S.sprites?.[a.id]?.icon)?avatar(a,'hero-portrait'):actorFigure(a,st)}<small>${S.sprites?.[a.id]?.icon?'PIXEL ART / STUDY 01':'PROTOTYPE / REPLACEABLE'}</small></div>`}</div>
  <div class="agent-section-title"><h2>Current sessions</h2><span class="muted">${sessions.length} REPORTED</span></div><div class="sessions-row">${sessions.length?sessions.slice(0,16).map((s,i)=>`<div class="session-tile"><span>SESSION ${String(i+1).padStart(2,'0')}</span><b>${fmt(s.label||s.id||s)}</b><small>${fmt(s.status,'Active / unknown')}</small></div>`).join(''):'<div class="session-tile empty-session"><span>NO LIVE SESSION FEED</span><b>◇</b><small>Ready for event adapter</small></div>'}</div>
  <div class="detail-grid">
  ${panel('Current job / responsibility','◈',fieldRows([['Current job',a.currentJob],['Duty',a.duty],['Role',a.position],['Activity',st],['Status detail',a.statusDetail]]))}
@@ -529,9 +536,9 @@ function characterPage(a){
  const design=S.sprites[a.id].design;
  return `<div class="page character-page${design==='chibi02-v01'?' preset-character':''}"><div class="page-eyebrow">CHARACTER ART / STUDY 01</div><div class="page-title-row"><div><h1>${escapeHTML(a.name)} <span>· Animation studio</span></h1><p>${design?escapeHTML(design)+' · ':''}Animation preview</p></div><a class="pill-outline" href="#/machines/${a.machine}">← BACK TO ROOM</a></div>
  <div class="character-toolbar"><div><strong>${escapeHTML(S.sprites[a.id].label||a.name)}</strong><p>${escapeHTML(S.sprites[a.id].description||'Reference-based pixel character.')}</p></div><button class="motion-toggle" id="motion-toggle" aria-pressed="${S.motion}" aria-label="Ambient animation">${S.motion?'Ⅱ Pause animation':'▷ Play animation'}</button></div>
- <section class="icon-preview"><div><h2>UI portrait</h2><p>Sidebar · Floor directory · Personnel card · Agent dossier</p></div><div class="icon-sizes">${[24,32,64,96].map(size=>`<div>${avatar(a,'sample-icon icon-'+size)}<small>${size} PX</small></div>`).join('')}</div></section>
+ <section class="icon-preview"><div><h2>UI portrait</h2><p>Sidebar · Floor directory · Personnel card · Agent dossier</p></div><div class="icon-sizes">${[24,32,64,96].map(size=>`<div>${avatar(a,'sample-icon icon-'+size,true)}<small>${size} PX</small></div>`).join('')}</div></section>
  <div class="animation-grid">${states.map(st=>{const sprite=S.sprites[a.id][st];return `<section class="animation-card"><div class="animation-card-title"><h2>${animationLabel(a,st)}</h2><span>${sprite.still||sprite.atlas?.frames.length===1?'STATIC':spriteDuration(sprite).toFixed(2)+' S LOOP'}</span></div>${characterStage(a,st)}<p>${escapeHTML(ACTION[a.id]?.[st]||'')}</p></section>`;}).join('')}</div>
- <p class="art-study-note">${states.length>ANIMATION_STATES.length?'The room cycles through alternate animations every three minutes while the status stays the same. ':''}When live activity is unknown, the room shows a neutral still.</p></div>`;
+ <p class="art-study-note">${states.length>ANIMATION_STATES.length?'The room cycles through alternate animations every three minutes while the status stays the same. ':''}Avatars are hidden while live activity is unknown.</p></div>`;
 }
 function notFound(){return `<div class="page"><h1>Lost in the tower.</h1><p>That floor isn't registered.</p><a class="action-link" href="#/building">BACK TO HEADQUARTERS ↗</a></div>`;}
 function render(){
@@ -677,7 +684,7 @@ async function loadState(){
 }
 async function init(){
  // The public roster is bundled with the UI so visitors can enter even if the API is unreachable.
- const responses=await Promise.all(['./demo-state.json?v=chibi02-v01-r7','./sprite-manifest.json?v=chibi02-v01-r7','./action-manifest.json?v=chibi02-v01-r7'].map(url=>fetch(url)));
+ const responses=await Promise.all(['./demo-state.json?v=status-avatars-r8','./sprite-manifest.json?v=status-avatars-r8','./action-manifest.json?v=status-avatars-r8'].map(url=>fetch(url)));
  if(responses.some(r=>!r.ok))throw Error('UI assets could not be loaded.');
  const [roster,sprites,actions]=await Promise.all(responses.map(r=>r.json()));
  publicState=roster;
