@@ -73,6 +73,8 @@
 .pixel-room .room-japanese-table-foreground{position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none}
 .room-japanese-cyber-office .scene-agent-2.placed-agent,
 .room-japanese-cyber-office .scene-agent-3.seated-agent{z-index:9}
+/* Keep the visible right-hand sitter inside narrow room panels. */
+.room-japanese-cyber-office .scene-agent-3.seated-agent{left:min(var(--agent-x),calc(100% - max(32px,var(--preset-width) * .26)))}
 .room-japanese-cyber-office .scene-agent-1.scene-resting .agent-caption{top:auto;bottom:97%}
 
 /* Neural cable stays behind the seated actor and shares room coordinates. */

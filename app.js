@@ -329,30 +329,29 @@ function gibrealStandingPlacement(a,st,random){
  roomPositions.set(a.id,result);
  return result;
 }
-// Room coordinates, source contact point, and scale follow the 1536 × 1024 office artwork.
+// Room coordinates and source contact points. Pose factors normalize the visible sprite to the shared chibi preset.
 const MAC03_PLACEMENTS={
  gibreal06:{
-  working:[828,620,219,381,.72,'seated','mac03-terminal-chair'],
-  resting:[1314,535,240,340,.70,'seated','mac03-tea-table-center'],
-  ceased:[520,841,213,418,.92,'standing','mac03-front-left-floor']
+  working:[828,620,219,381,1,'seated','mac03-terminal-chair'],
+  resting:[1314,535,240,340,1.05,'seated','mac03-tea-table-center'],
+  ceased:[520,841,213,418,.96,'standing','mac03-front-left-floor']
  },
  gibreal07:{
-  working:[999,842,200,384,.98,'standing','mac03-front-right-floor'],
-  resting:[1213,604,236,340,.70,'seated','mac03-tea-table-left'],
-  ceased:[999,842,240,268,.98,'ground','mac03-front-right-floor']
+  working:[999,842,200,384,1.04,'standing','mac03-front-right-floor'],
+  resting:[1213,604,236,340,1.10,'seated','mac03-tea-table-left'],
+  ceased:[999,842,240,268,1,'ground','mac03-front-right-floor']
  },
  gibreal08:{
-  working:[1398,551,220,464,.85,'standing','mac03-bookshelf'],
-  resting:[1473,596,287,339,.7074,'seated','mac03-tea-table-right'],
-  ceased:[1473,596,650,1146,.196,'seated','mac03-tea-table-right']
+  working:[1398,551,220,464,.83,'standing','mac03-bookshelf'],
+  resting:[1473,596,287,339,1.17,'seated','mac03-tea-table-right'],
+  ceased:[1473,596,650,1146,.30,'seated','mac03-tea-table-right']
  }
 };
 function roomPlacement(m,a,index,st,random=Math.random){
  if(m.id==='mac03'){
   const pose=MAC03_PLACEMENTS[a.id][st]||MAC03_PLACEMENTS[a.id].working;
   const [x,y,anchorX,anchorY,scale,mode,area]=pose;
-  const width=S.sprites[a.id][st]?.atlas.canvasWidth||S.sprites[a.id].working.atlas.canvasWidth;
-  return {...presetPlacement([x,y],[anchorX,anchorY],mode,area),width:width*scale/15.36};
+  return {...presetPlacement([x,y],[anchorX,anchorY],mode,area),presetFactor:scale};
  }
  if(a.id==='bbmango02'&&m.room==='mango'){
   if(st==='working')return bbmango02Chair();
@@ -448,7 +447,8 @@ function roomScene(m,animations){
   const st=agentStatus(a),slot=roomPlacement(m,a,i,pose),placed=slot.mode!=='fixed';
   const sprite=S.sprites?.[a.id]?.[pose],atlas=sprite?.atlas;
   const preset=slot.anchor&&atlas;
-  const sizing=preset?`--preset-canvas-width:${pose==='communicating'?360:atlas.canvasWidth}px;--sprite-anchor-x:${slot.anchor[0]/atlas.canvasWidth*100}%;--sprite-anchor-y:${slot.anchor[1]/atlas.canvasHeight*100}%;${slot.width?`--preset-width:${slot.width}cqw;`:''}`:placed&&slot.width?`--actor-width:${slot.width}cqw;`:'';
+  const canvasWidth=slot.presetFactor ? atlas.canvasWidth*slot.presetFactor : pose==='communicating'?360:atlas?.canvasWidth;
+  const sizing=preset?`--preset-canvas-width:${canvasWidth}px;--sprite-anchor-x:${slot.anchor[0]/atlas.canvasWidth*100}%;--sprite-anchor-y:${slot.anchor[1]/atlas.canvasHeight*100}%;`:placed&&slot.width?`--actor-width:${slot.width}cqw;`:'';
   const caption=`<b>${escapeHTML(a.name)}</b><small>${STATUS_LABEL[st].toUpperCase()} · ${a.source==='live'?'LIVE':a.source==='stale'?'NO RECENT REPORT':'PREVIEW'}</small>`;return `<a href="#/agents/${a.id}" class="scene-agent scene-agent-${i+1} scene-${baseStatus(pose)} ${S.sprites?.[a.id]?.[pose]?'custom-agent':'prototype-agent'} ${placed?`placed-agent ${slot.mode}-agent`:''}${preset?' preset-avatar':''}" style="--agent-x:${slot.x}%;--agent-y:${slot.y}%;${sizing}" data-animation="${pose}" data-placement="${slot.area||'fixed'}" aria-label="Open ${escapeHTML(a.name)} dossier">${S.sprites?.[a.id]?.[pose]?'':`<div class="agent-signal">${symbols[st]}</div>`}${actorFigure(a,pose)}${placed?`<span class="agent-caption">${caption}</span>`:caption}</a>`;}).join('')}
  ${m.id==='mac03'&&(animations.get('gibreal06')==='resting'||animations.get('gibreal08')==='working')?japaneseTableForeground(m):''}
  ${leaderPose&&['working','resting2','ceased'].includes(leaderPose)?`<svg class="room-leader-foreground" viewBox="0 0 1536 1024" aria-hidden="true">${muv01DeskForeground('room')}</svg>`:''}
