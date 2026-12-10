@@ -332,7 +332,7 @@ function gibrealStandingPlacement(a,st,random){
 // Room coordinates, source contact point, and scale follow the 1536 × 1024 office artwork.
 const MAC03_PLACEMENTS={
  gibreal06:{
-  working:[800,617,219,381,.72,'seated','mac03-terminal-chair'],
+  working:[828,620,219,381,.72,'seated','mac03-terminal-chair'],
   resting:[1314,535,240,340,.70,'seated','mac03-tea-table-center'],
   ceased:[520,841,213,418,.92,'standing','mac03-front-left-floor']
  },
@@ -432,11 +432,11 @@ const ROOM_EFFECTS={
 };
 function japaneseTableForeground(m){
  return `<svg class="room-japanese-table-foreground" viewBox="0 0 1536 1024" aria-hidden="true">
-  <defs><clipPath id="mac03-table-clip"><path d="M1206 519H1274L1279 509L1284 494L1296 487L1317 486L1329 492L1337 508L1338 519H1373L1431 575V592H1422V626H1260V579L1206 530Z"/></clipPath></defs>
+  <defs><clipPath id="mac03-table-clip"><path d="M1208 519H1285L1287 504L1290 490L1300 484H1317L1327 492L1331 510L1340 512L1335 520H1372L1429 575V587H1419V629H1395V588H1390V626H1308V588H1285V630H1261V582L1208 533Z"/></clipPath></defs>
   <image href="${roomArtwork(m)}" width="1536" height="1024" clip-path="url(#mac03-table-clip)"/>
  </svg>`;
 }
-const roomArtwork=m=>assetURL(`/assets/scenes/room-${m.room}-pixel-${m.id==='mac03'?'v2':'v1'}.png`);
+const roomArtwork=m=>assetURL(`/assets/scenes/room-${m.room}-pixel-${m.id==='mac03'?'v3':'v1'}.png`);
 function roomScene(m,animations){
  const leaderPose=animations.get('muv01');
  return `<div class="room-scene pixel-room room-${m.room} ${S.motion?'':'motion-paused'} ${S.showActors?'':'actors-hidden'}"><img class="room-art" src="${roomArtwork(m)}" alt="${escapeHTML(m.label)}: ${m.room==='server'?'blue circuit lighting, server racks and three consoles':m.room==='office'?'warm white office, three desks, cabinets and panoramic window':m.id==='mac03'?'tatami, two desks, a low tea table and a garden view':'mango walls, wooden floor, five desks and plants'}" width="1536" height="1024">
