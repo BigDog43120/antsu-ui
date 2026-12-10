@@ -448,8 +448,8 @@ function roomScene(m,animations){
   const sprite=S.sprites?.[a.id]?.[pose],atlas=sprite?.atlas;
   const preset=slot.anchor&&atlas;
   const canvasWidth=slot.presetFactor ? atlas.canvasWidth*slot.presetFactor : pose==='communicating'?360:atlas?.canvasWidth;
-  // Match the approved avatar size at a 756px room width, then scale with its furniture.
-  const roomWidth=slot.presetFactor?`--preset-width:${canvasWidth*1.18/15.36}cqw;`:'';
+  // The shared preset sets the upper limit; smaller rooms also constrain each sprite to its furniture.
+  const roomWidth=slot.presetFactor?`max-width:${canvasWidth*.95/15.36}cqw;`:'';
   const sizing=preset?`${roomWidth}--preset-canvas-width:${canvasWidth}px;--sprite-anchor-x:${slot.anchor[0]/atlas.canvasWidth*100}%;--sprite-anchor-y:${slot.anchor[1]/atlas.canvasHeight*100}%;`:placed&&slot.width?`--actor-width:${slot.width}cqw;`:'';
   const caption=`<b>${escapeHTML(a.name)}</b><small>${STATUS_LABEL[st].toUpperCase()} · ${a.source==='live'?'LIVE':a.source==='stale'?'NO RECENT REPORT':'PREVIEW'}</small>`;return `<a href="#/agents/${a.id}" class="scene-agent scene-agent-${i+1} scene-${baseStatus(pose)} ${S.sprites?.[a.id]?.[pose]?'custom-agent':'prototype-agent'} ${placed?`placed-agent ${slot.mode}-agent`:''}${preset?' preset-avatar':''}" style="--agent-x:${slot.x}%;--agent-y:${slot.y}%;${sizing}" data-animation="${pose}" data-placement="${slot.area||'fixed'}" aria-label="Open ${escapeHTML(a.name)} dossier">${S.sprites?.[a.id]?.[pose]?'':`<div class="agent-signal">${symbols[st]}</div>`}${actorFigure(a,pose)}${placed?`<span class="agent-caption">${caption}</span>`:caption}</a>`;}).join('')}
  ${m.id==='mac03'&&(animations.get('gibreal06')==='resting'||animations.get('gibreal08')==='working')?japaneseTableForeground(m):''}
