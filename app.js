@@ -332,19 +332,19 @@ function gibrealStandingPlacement(a,st,random){
 // Room coordinates and source contact points. Pose factors normalize the visible sprite to the shared chibi preset.
 const MAC03_PLACEMENTS={
  gibreal06:{
-  working:[828,620,219,381,1,'seated','mac03-terminal-chair'],
-  resting:[1314,535,240,340,1.05,'seated','mac03-tea-table-center'],
+  working:[396,608,265,292,1,'seated','mac03-terminal-chair'],
+  resting:[1063,544,240,340,1.05,'seated','mac03-tea-table-center'],
   ceased:[520,841,213,418,.96,'standing','mac03-front-left-floor']
  },
  gibreal07:{
-  working:[999,842,200,384,1.04,'standing','mac03-front-right-floor'],
-  resting:[1213,604,236,340,1.10,'seated','mac03-tea-table-left'],
-  ceased:[999,842,240,268,1,'ground','mac03-front-right-floor']
+  working:[906,897,200,384,1.04,'standing','mac03-front-right-floor'],
+  resting:[818,634,236,340,1.10,'seated','mac03-tea-table-left'],
+  ceased:[906,897,240,268,1,'ground','mac03-front-right-floor']
  },
  gibreal08:{
-  working:[1398,551,220,464,.83,'standing','mac03-bookshelf'],
-  resting:[1473,596,287,339,1.17,'seated','mac03-tea-table-right'],
-  ceased:[1473,596,650,1146,.30,'seated','mac03-tea-table-right']
+  working:[1410,551,220,464,.83,'standing','mac03-bookshelf'],
+  resting:[1341,632,287,339,1.17,'seated','mac03-tea-table-right'],
+  ceased:[1341,632,650,1146,.30,'seated','mac03-tea-table-right']
  }
 };
 function roomPlacement(m,a,index,st,random=Math.random){
@@ -431,14 +431,14 @@ const ROOM_EFFECTS={
 };
 function japaneseTableForeground(m){
  return `<svg class="room-japanese-table-foreground" viewBox="0 0 1536 1024" aria-hidden="true">
-  <defs><clipPath id="mac03-table-clip"><path d="M1208 519H1285L1287 504L1290 490L1300 484H1317L1327 492L1331 510L1340 512L1335 520H1372L1429 575V587H1419V629H1395V588H1390V626H1308V588H1285V630H1261V582L1208 533Z"/></clipPath></defs>
+  <defs><clipPath id="mac03-table-clip"><path d="M904 605L915 552H1057L1055 541Q1051 524 1078 522Q1104 520 1105 541L1102 552H1219L1248 604V620H1238V675H1206V625H947V675H914V620H904Z"/></clipPath></defs>
   <image href="${roomArtwork(m)}" width="1536" height="1024" clip-path="url(#mac03-table-clip)"/>
  </svg>`;
 }
-const roomArtwork=m=>assetURL(`/assets/scenes/room-${m.room}-pixel-${m.id==='mac03'?'v3':'v1'}.png`);
+const roomArtwork=m=>assetURL(`/assets/scenes/room-${m.room}-pixel-${m.id==='mac03'?'v4':'v1'}.png`);
 function roomScene(m,animations){
  const leaderPose=animations.get('muv01');
- return `<div class="room-scene pixel-room room-${m.room} ${S.motion?'':'motion-paused'} ${S.showActors?'':'actors-hidden'}"><img class="room-art" src="${roomArtwork(m)}" alt="${escapeHTML(m.label)}: ${m.room==='server'?'blue circuit lighting, server racks and three consoles':m.room==='office'?'warm white office, three desks, cabinets and panoramic window':m.id==='mac03'?'tatami, two desks, a low tea table and a garden view':'mango walls, wooden floor, five desks and plants'}" width="1536" height="1024">
+ return `<div class="room-scene pixel-room room-${m.room} ${S.motion?'':'motion-paused'} ${S.showActors?'':'actors-hidden'}"><img class="room-art" src="${roomArtwork(m)}" alt="${escapeHTML(m.label)}: ${m.room==='server'?'blue circuit lighting, server racks and three consoles':m.room==='office'?'warm white office, three desks, cabinets and panoramic window':m.id==='mac03'?'tatami, a desk and stool, a low tea table and a garden view':'mango walls, wooden floor, five desks and plants'}" width="1536" height="1024">
  <div class="room-ambience" aria-hidden="true">${ROOM_EFFECTS[m.room]||''}</div>
  ${m.id==='mac01'&&animations.get('gibreal03')==='working'?`<svg class="room-neural-link" viewBox="0 0 1536 1024" aria-hidden="true">${gibreal03Connection()}</svg>`:''}
  ${agentsOf(m.id).map((a,i)=>{
@@ -448,7 +448,9 @@ function roomScene(m,animations){
   const sprite=S.sprites?.[a.id]?.[pose],atlas=sprite?.atlas;
   const preset=slot.anchor&&atlas;
   const canvasWidth=slot.presetFactor ? atlas.canvasWidth*slot.presetFactor : pose==='communicating'?360:atlas?.canvasWidth;
-  const sizing=preset?`--preset-canvas-width:${canvasWidth}px;--sprite-anchor-x:${slot.anchor[0]/atlas.canvasWidth*100}%;--sprite-anchor-y:${slot.anchor[1]/atlas.canvasHeight*100}%;`:placed&&slot.width?`--actor-width:${slot.width}cqw;`:'';
+  // Match the approved avatar size at a 756px room width, then scale with its furniture.
+  const roomWidth=slot.presetFactor?`--preset-width:${canvasWidth*1.18/15.36}cqw;`:'';
+  const sizing=preset?`${roomWidth}--preset-canvas-width:${canvasWidth}px;--sprite-anchor-x:${slot.anchor[0]/atlas.canvasWidth*100}%;--sprite-anchor-y:${slot.anchor[1]/atlas.canvasHeight*100}%;`:placed&&slot.width?`--actor-width:${slot.width}cqw;`:'';
   const caption=`<b>${escapeHTML(a.name)}</b><small>${STATUS_LABEL[st].toUpperCase()} · ${a.source==='live'?'LIVE':a.source==='stale'?'NO RECENT REPORT':'PREVIEW'}</small>`;return `<a href="#/agents/${a.id}" class="scene-agent scene-agent-${i+1} scene-${baseStatus(pose)} ${S.sprites?.[a.id]?.[pose]?'custom-agent':'prototype-agent'} ${placed?`placed-agent ${slot.mode}-agent`:''}${preset?' preset-avatar':''}" style="--agent-x:${slot.x}%;--agent-y:${slot.y}%;${sizing}" data-animation="${pose}" data-placement="${slot.area||'fixed'}" aria-label="Open ${escapeHTML(a.name)} dossier">${S.sprites?.[a.id]?.[pose]?'':`<div class="agent-signal">${symbols[st]}</div>`}${actorFigure(a,pose)}${placed?`<span class="agent-caption">${caption}</span>`:caption}</a>`;}).join('')}
  ${m.id==='mac03'&&(animations.get('gibreal06')==='resting'||animations.get('gibreal08')==='working')?japaneseTableForeground(m):''}
  ${leaderPose&&['working','resting2','ceased'].includes(leaderPose)?`<svg class="room-leader-foreground" viewBox="0 0 1536 1024" aria-hidden="true">${muv01DeskForeground('room')}</svg>`:''}
