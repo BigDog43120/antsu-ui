@@ -329,39 +329,38 @@ function gibrealStandingPlacement(a,st,random){
  roomPositions.set(a.id,result);
  return result;
 }
-// Chibi02 v01 lengths in head heights. Measure prone poses along the body axis.
-// Each seiza reference is the accepted crown-to-knee span and its room scale.
-const seizaHeads=2.40, chairHeads=2.60, extendedHeads=3.05;
+// The 1200px seiza reference used the desktop preset (0.66 × 0.88).
+// Use one scale per character across the accepted Chibi02 storage lineup.
+// The last field converts the packed frame to its stored pose size, uniformly on both axes.
+const MAC03_REFERENCE_WIDTH=1200;
 const MAC03_PLACEMENTS={
  gibreal06:{
-  seizaScale:1.05,
-  working:[396,608,265,292,327,chairHeads,'seated','mac03-terminal-chair'],
-  resting:[1063,544,240,340,304,seizaHeads,'seated','mac03-tea-table-center'],
-  ceased:[520,841,213,418,385,extendedHeads,'standing','mac03-front-left-floor']
+  scale:1.05,
+  working:[396,608,265,292,'seated','mac03-terminal-chair',330/327],
+  resting:[1063,544,240,340,'seated','mac03-tea-table-center'],
+  ceased:[520,841,213,418,'standing','mac03-front-left-floor']
  },
  gibreal07:{
-  seizaScale:1.10,
-  working:[906,897,200,384,354,extendedHeads,'standing','mac03-front-right-floor'],
-  resting:[818,634,236,340,289,seizaHeads,'seated','mac03-tea-table-left'],
-  ceased:[906,897,240,268,361,extendedHeads,'ground','mac03-front-right-floor']
+  scale:1.10,
+  working:[906,897,200,384,'standing','mac03-front-right-floor'],
+  resting:[818,634,236,340,'seated','mac03-tea-table-left'],
+  ceased:[906,897,240,268,'ground','mac03-front-right-floor']
  },
  gibreal08:{
-  seizaScale:1.17,
-  working:[1410,551,220,464,447,extendedHeads,'standing','mac03-bookshelf'],
-  resting:[1341,632,287,339,272,seizaHeads,'seated','mac03-tea-table-right'],
-  // The bowed sleeping pose measures 261 px in the comparison and 1060 px in the export.
-  ceased:[1341,632,650,1146,1060,seizaHeads*261/272,'seated','mac03-tea-table-right']
+  scale:1.17,
+  working:[1410,551,220,464,'standing','mac03-bookshelf',372/447],
+  resting:[1341,632,287,339,'seated','mac03-tea-table-right'],
+  ceased:[1341,632,650,1146,'seated','mac03-tea-table-right',261/1060]
  }
 };
 function roomPlacement(m,a,index,st,random=Math.random){
  if(m.id==='mac03'){
   const profile=MAC03_PLACEMENTS[a.id];
   const pose=profile[st]||profile.working;
-  const [x,y,anchorX,anchorY,sourceLength,heads,mode,area]=pose;
-  const seizaHeight=profile.resting[4];
-  const targetLength=seizaHeight*(heads/seizaHeads);
-  const presetFactor=profile.seizaScale*(targetLength/sourceLength);
-  return {...presetPlacement([x,y],[anchorX,anchorY],mode,area),presetFactor};
+  const [x,y,anchorX,anchorY,mode,area,exportScale=1]=pose;
+  const referenceScale=.66*.88*profile.scale*exportScale;
+  const widthPerPixel=100*referenceScale/MAC03_REFERENCE_WIDTH;
+  return {...presetPlacement([x,y],[anchorX,anchorY],mode,area),widthPerPixel};
  }
  if(a.id==='bbmango02'&&m.room==='mango'){
   if(st==='working')return bbmango02Chair();
@@ -457,10 +456,10 @@ function roomScene(m,animations){
   const st=agentStatus(a),slot=roomPlacement(m,a,i,pose),placed=slot.mode!=='fixed';
   const sprite=S.sprites?.[a.id]?.[pose],atlas=sprite?.atlas;
   const preset=slot.anchor&&atlas;
-  const canvasWidth=slot.presetFactor ? atlas.canvasWidth*slot.presetFactor : pose==='communicating'?360:atlas?.canvasWidth;
-  // The shared preset sets the upper limit; smaller rooms also constrain each sprite to its furniture.
-  const roomWidth=slot.presetFactor?`max-width:${canvasWidth*.95/15.36}cqw;`:'';
-  const sizing=preset?`${roomWidth}--preset-canvas-width:${canvasWidth}px;--sprite-anchor-x:${slot.anchor[0]/atlas.canvasWidth*100}%;--sprite-anchor-y:${slot.anchor[1]/atlas.canvasHeight*100}%;`:placed&&slot.width?`--actor-width:${slot.width}cqw;`:'';
+  const presetSize=slot.widthPerPixel
+   ?`--preset-width:${atlas.canvasWidth*slot.widthPerPixel}cqw;`
+   :`--preset-canvas-width:${pose==='communicating'?360:atlas?.canvasWidth}px;`;
+  const sizing=preset?`${presetSize}--sprite-anchor-x:${slot.anchor[0]/atlas.canvasWidth*100}%;--sprite-anchor-y:${slot.anchor[1]/atlas.canvasHeight*100}%;`:placed&&slot.width?`--actor-width:${slot.width}cqw;`:'';
   const caption=`<b>${escapeHTML(a.name)}</b><small>${STATUS_LABEL[st].toUpperCase()} · ${a.source==='live'?'LIVE':a.source==='stale'?'NO RECENT REPORT':'PREVIEW'}</small>`;return `<a href="#/agents/${a.id}" class="scene-agent scene-agent-${i+1} scene-${baseStatus(pose)} ${S.sprites?.[a.id]?.[pose]?'custom-agent':'prototype-agent'} ${placed?`placed-agent ${slot.mode}-agent`:''}${preset?' preset-avatar':''}" style="--agent-x:${slot.x}%;--agent-y:${slot.y}%;${sizing}" data-animation="${pose}" data-placement="${slot.area||'fixed'}" aria-label="Open ${escapeHTML(a.name)} dossier">${S.sprites?.[a.id]?.[pose]?'':`<div class="agent-signal">${symbols[st]}</div>`}${actorFigure(a,pose)}${placed?`<span class="agent-caption">${caption}</span>`:caption}</a>`;}).join('')}
  ${m.id==='mac03'&&(animations.get('gibreal06')==='resting'||animations.get('gibreal08')==='working')?japaneseTableForeground(m):''}
  ${leaderPose&&['working','resting2','ceased'].includes(leaderPose)?`<svg class="room-leader-foreground" viewBox="0 0 1536 1024" aria-hidden="true">${muv01DeskForeground('room')}</svg>`:''}
