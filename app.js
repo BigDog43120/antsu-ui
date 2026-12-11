@@ -332,17 +332,17 @@ function gibrealStandingPlacement(a,st,random){
 // Room coordinates and source contact points. Pose factors normalize the visible sprite to the shared chibi preset.
 const MAC03_PLACEMENTS={
  gibreal06:{
-  working:[396,608,265,292,.92,'seated','mac03-terminal-chair'],
+  working:[396,608,265,292,1.04,'seated','mac03-terminal-chair'],
   resting:[1063,544,240,340,1.05,'seated','mac03-tea-table-center'],
-  ceased:[520,841,213,418,.86,'standing','mac03-front-left-floor']
+  ceased:[520,841,213,418,1.10,'standing','mac03-front-left-floor']
  },
  gibreal07:{
-  working:[906,897,200,384,.92,'standing','mac03-front-right-floor'],
+  working:[906,897,200,384,1.20,'standing','mac03-front-right-floor'],
   resting:[818,634,236,340,1.10,'seated','mac03-tea-table-left'],
-  ceased:[906,897,240,268,.90,'ground','mac03-front-right-floor']
+  ceased:[906,897,240,268,1.14,'ground','mac03-front-right-floor']
  },
  gibreal08:{
-  working:[1410,551,220,464,.65,'standing','mac03-bookshelf'],
+  working:[1410,551,220,464,1.00,'standing','mac03-bookshelf'],
   resting:[1341,632,287,339,1.17,'seated','mac03-tea-table-right'],
   ceased:[1341,632,650,1146,.30,'seated','mac03-tea-table-right']
  }
