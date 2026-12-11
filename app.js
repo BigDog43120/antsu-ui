@@ -329,29 +329,38 @@ function gibrealStandingPlacement(a,st,random){
  roomPositions.set(a.id,result);
  return result;
 }
-// Each character uses its resting room scale. Gib08 work and sleep convert larger exports to the Chibi02 comparison sizes.
+// Chibi02 v01 lengths in head heights. Measure prone poses along the body axis.
+// Each seiza reference is the accepted crown-to-knee span and its room scale.
+const seizaHeads=2.40, chairHeads=2.60, extendedHeads=3.05;
 const MAC03_PLACEMENTS={
  gibreal06:{
-  working:[396,608,265,292,1.05,'seated','mac03-terminal-chair'],
-  resting:[1063,544,240,340,1.05,'seated','mac03-tea-table-center'],
-  ceased:[520,841,213,418,1.05,'standing','mac03-front-left-floor']
+  seizaScale:1.05,
+  working:[396,608,265,292,327,chairHeads,'seated','mac03-terminal-chair'],
+  resting:[1063,544,240,340,304,seizaHeads,'seated','mac03-tea-table-center'],
+  ceased:[520,841,213,418,385,extendedHeads,'standing','mac03-front-left-floor']
  },
  gibreal07:{
-  working:[906,897,200,384,1.10,'standing','mac03-front-right-floor'],
-  resting:[818,634,236,340,1.10,'seated','mac03-tea-table-left'],
-  ceased:[906,897,240,268,1.10,'ground','mac03-front-right-floor']
+  seizaScale:1.10,
+  working:[906,897,200,384,354,extendedHeads,'standing','mac03-front-right-floor'],
+  resting:[818,634,236,340,289,seizaHeads,'seated','mac03-tea-table-left'],
+  ceased:[906,897,240,268,361,extendedHeads,'ground','mac03-front-right-floor']
  },
  gibreal08:{
-  working:[1410,551,220,464,1.17*372/448,'standing','mac03-bookshelf'],
-  resting:[1341,632,287,339,1.17,'seated','mac03-tea-table-right'],
-  ceased:[1341,632,650,1146,1.17*261/1060,'seated','mac03-tea-table-right']
+  seizaScale:1.17,
+  working:[1410,551,220,464,447,extendedHeads,'standing','mac03-bookshelf'],
+  resting:[1341,632,287,339,272,seizaHeads,'seated','mac03-tea-table-right'],
+  // The bowed sleeping pose measures 261 px in the comparison and 1060 px in the export.
+  ceased:[1341,632,650,1146,1060,seizaHeads*261/272,'seated','mac03-tea-table-right']
  }
 };
 function roomPlacement(m,a,index,st,random=Math.random){
  if(m.id==='mac03'){
-  const pose=MAC03_PLACEMENTS[a.id][st]||MAC03_PLACEMENTS[a.id].working;
-  const [x,y,anchorX,anchorY,scale,mode,area]=pose;
-  const presetFactor=baseStatus(st)==='resting'?scale:scale*1.2;
+  const profile=MAC03_PLACEMENTS[a.id];
+  const pose=profile[st]||profile.working;
+  const [x,y,anchorX,anchorY,sourceLength,heads,mode,area]=pose;
+  const seizaHeight=profile.resting[4];
+  const targetLength=seizaHeight*(heads/seizaHeads);
+  const presetFactor=profile.seizaScale*(targetLength/sourceLength);
   return {...presetPlacement([x,y],[anchorX,anchorY],mode,area),presetFactor};
  }
  if(a.id==='bbmango02'&&m.room==='mango'){
