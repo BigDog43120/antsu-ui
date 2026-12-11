@@ -333,6 +333,7 @@ function gibrealStandingPlacement(a,st,random){
 // Use one scale per character across the accepted Chibi02 storage lineup.
 // The last field converts the packed frame to its stored pose size, uniformly on both axes.
 const MAC03_REFERENCE_WIDTH=1200;
+const MAC03_AVATAR_SCALE=1.20;
 const MAC03_PLACEMENTS={
  gibreal06:{
   scale:1.05,
@@ -359,7 +360,7 @@ function roomPlacement(m,a,index,st,random=Math.random){
   const pose=profile[st]||profile.working;
   const [x,y,anchorX,anchorY,mode,area,exportScale=1]=pose;
   const referenceScale=.66*.88*profile.scale*exportScale;
-  const widthPerPixel=100*referenceScale/MAC03_REFERENCE_WIDTH;
+  const widthPerPixel=100*referenceScale*MAC03_AVATAR_SCALE/MAC03_REFERENCE_WIDTH;
   return {...presetPlacement([x,y],[anchorX,anchorY],mode,area),widthPerPixel};
  }
  if(a.id==='bbmango02'&&m.room==='mango'){
