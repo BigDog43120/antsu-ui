@@ -351,7 +351,8 @@ function roomPlacement(m,a,index,st,random=Math.random){
  if(m.id==='mac03'){
   const pose=MAC03_PLACEMENTS[a.id][st]||MAC03_PLACEMENTS[a.id].working;
   const [x,y,anchorX,anchorY,scale,mode,area]=pose;
-  return {...presetPlacement([x,y],[anchorX,anchorY],mode,area),presetFactor:scale};
+  const presetFactor=baseStatus(st)==='resting'?scale:scale*1.2;
+  return {...presetPlacement([x,y],[anchorX,anchorY],mode,area),presetFactor};
  }
  if(a.id==='bbmango02'&&m.room==='mango'){
   if(st==='working')return bbmango02Chair();
